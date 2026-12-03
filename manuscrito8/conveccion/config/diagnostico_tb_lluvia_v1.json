@@ -1,0 +1,19 @@
+{
+  "created_on": "2026-10-06",
+  "status": "Prototipo exploratorio: después de metadatos/costes, antes de segmentar o contrastar campos de otoño; sin ajuste para maximizar acuerdo",
+  "construct": "Objetos de nube fría con lluvia asociada; no toda convección ni MCS por definición",
+  "shield_K": 241,
+  "core_K": 225,
+  "minimum_shield_area_km2": 100,
+  "minimum_core_area_km2": 100,
+  "minimum_observed_span_minutes": 60,
+  "time_step_minutes": 30,
+  "link_overlap_fraction_of_smaller": 0.2,
+  "rain_support_mm_h": [1, 10],
+  "radar_nominal_max_time_residual_seconds": 900,
+  "radar_max_center_distance_m": 6000,
+  "pairing": "Vecino espacial; Tb con hora nominal más cercana, lluvia del intervalo del radar. Comparar clase radar, eco>=8km, Tb<225/241 y huella de objeto; DPR sin lluvia no implica ausencia de convección en otro momento.",
+  "uncertainty": "Tb agrupa comienzos de imagen ±15min y faltan tiempos de línea; no afirmar coincidencia instantánea exacta. DPR píxeles agrupados en núcleos contiguos dentro del paso, no réplicas independientes.",
+  "territory": "Puntos/celdas con centro dentro de ES52 GISCO 01m; registrar sensibilidad 20m",
+  "reserved": "No leer campos septiembre 2019. No calcular tendencias. No optimizar umbrales."
+}

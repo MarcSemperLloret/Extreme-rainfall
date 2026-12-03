@@ -1,0 +1,70 @@
+{
+ "ES51|SON|coastal|pooled": {
+  "rate": 8.444880377453966,
+  "ci95": [
+   5.9854301504770655,
+   11.125962274757004
+  ],
+  "cc": 6.317656983080555,
+  "breakpoint_descriptive": NaN,
+  "n": 104158,
+  "bins": 20,
+  "stations": 67
+ },
+ "ES51|SON|coastal|radar|convective": {
+  "rate": 2.8274607945424135,
+  "ci95": [
+   0.48696647174036256,
+   6.336829776920183
+  ],
+  "cc": 6.269901801064548,
+  "breakpoint_descriptive": NaN,
+  "n": 13695,
+  "bins": 20
+ },
+ "ES51|SON|coastal|radar|stratiform": {
+  "rate": -3.212989965019386,
+  "ci95": [
+   -5.633789260339952,
+   0.987567310002595
+  ],
+  "cc": 6.398356526240745,
+  "breakpoint_descriptive": NaN,
+  "n": 27699,
+  "bins": 20
+ },
+ "ES52|SON|coastal|pooled": {
+  "rate": 7.881202456659242,
+  "ci95": [
+   4.983379292128221,
+   12.333532575748473
+  ],
+  "cc": 6.208273076371751,
+  "breakpoint_descriptive": NaN,
+  "n": 147930,
+  "bins": 20,
+  "stations": 245
+ },
+ "ES52|SON|coastal|radar|convective": {
+  "rate": 7.276201472916988,
+  "ci95": [
+   1.8805936817421849,
+   14.746339163553417
+  ],
+  "cc": 6.172091705509386,
+  "breakpoint_descriptive": NaN,
+  "n": 12473,
+  "bins": 20
+ },
+ "ES52|SON|coastal|radar|stratiform": {
+  "rate": 3.6360493535344984,
+  "ci95": [
+   -0.20416236721025102,
+   12.495860504898628
+  ],
+  "cc": 6.204197097276576,
+  "breakpoint_descriptive": NaN,
+  "n": 22529,
+  "bins": 20
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+  "hashes": {
+    "D:\\7_TANDA_2\\Piloto Rebentons\\Piloto Rebentons\\manuscrito8\\conveccion\\results\\art9_escalado\\c_tabla\\tabla.parquet": "6c993ab6e24ab5043b7cd28d17622e0d762397fd38e89f5c317266c9afecc5f7",
+    "D:\\7_TANDA_2\\Piloto Rebentons\\Piloto Rebentons\\manuscrito9\\codigo\\g_robustez_temporal.py": "8debc64095bc97e53b032a15fe9230c2db87f8ed8d155c9150630c0f365e54c3",
+    "D:\\7_TANDA_2\\Piloto Rebentons\\Piloto Rebentons\\manuscrito9\\codigo\\c_escalado.py": "86aabcc963356b5ba27dc55c0f613a32490c2c0a5872e4f068bd9521d61c1ebc",
+    "D:\\7_TANDA_2\\Piloto Rebentons\\Piloto Rebentons\\manuscrito8\\conveccion\\results\\art9_escalado\\c_escalado\\controles.json": "a8cf81709ca7bbcbffcff338cc4eacc2357f3ef19e0a6d5e97e805e91fe32a91",
+    "D:\\7_TANDA_2\\Piloto Rebentons\\Piloto Rebentons\\manuscrito9\\PLAN_D13_ROBUSTEZ_TEMPORAL_20261020.md": "d494c299debcd3bd99eba8a2d11e41776a75ff7985fb283669365a7c696dc1a6",
+    "D:\\7_TANDA_2\\Piloto Rebentons\\Piloto Rebentons\\manuscrito9\\resultados\\escalado\\resultados.json": "5accdeafb20d53fbdce4435a0100fcfcbef123cb5610b9d2d187da88a840517f"
+  },
+  "replicates": 200,
+  "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+  "numpy": "2.4.5",
+  "pandas": "2.2.3",
+  "workers": 2,
+  "created_utc": "2026-10-20T19:04:09.774122+00:00",
+  "scenarios": [
+    "full",
+    "omit_2024",
+    "omit_2025",
+    "omit_2026",
+    "omit_flood_2024",
+    "operational",
+    "common_calendar"
+  ],
+  "inference": "Exploratory influence analysis after observing primary results; no additional hypothesis tests."
+}

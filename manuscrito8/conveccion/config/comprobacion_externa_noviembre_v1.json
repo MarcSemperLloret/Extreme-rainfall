@@ -1,0 +1,12 @@
+{
+  "status": "comprobación externa exploratoria añadida después de inspeccionar el desarrollo; no preregistro ni evaluación reservada",
+  "date": "2018-11-16",
+  "source": "https://www.aemet.es/documentos/es/serviciosclimaticos/vigilancia_clima/resumenes_climat/ccaa/comunitat-valenciana/avance_climat_val_nov_2018.pdf",
+  "source_pages": "4–5 del PDF; fase de tormentas de mediodía y tarde, radar de 6 horas terminado a las 19 locales",
+  "window_utc_begin": "2018-11-16T12:00:00",
+  "window_utc_end_exclusive": "2018-11-16T18:00:00",
+  "time_conversion": "19:00 hora legal peninsular en noviembre (CET) = 18:00 UTC; intervalo radar precedente de seis horas",
+  "city_reference": {"name": "València, referencia aproximada del centro urbano", "latitude": 39.4699, "longitude": -0.3763},
+  "diagnostic_radius_m": 10000,
+  "limitations": ["La referencia y el radio no son un límite municipal ni los emplazamientos de estaciones AEMET.", "La ventana de radar contextualiza un episodio; no constituye una etiqueta convectiva por píxel.", "No se comparan intensidades de estación con máximos de celda como si fueran la misma medición."]
+}

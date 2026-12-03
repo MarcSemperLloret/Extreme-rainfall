@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "created_on": "2026-10-06",
+  "status": "diagnóstico exploratorio definido después del contraste inicial, antes de ejecutar la corrección",
+  "geometry": "Rayos desde satélite nominal al elipsoide MSG, intersección a altura geodésica CTH; huella de cuatro esquinas a altura constante por píxel",
+  "selection": "Huellas nubosas de calidad buena que contienen el punto radar; se conserva cima más alta ante superposición; sin nube conocida -> desconocido",
+  "height_variants": ["zero", "cth", "cth_minus_unc", "cth_plus_unc"],
+  "maximum_time_residual_seconds": 450,
+  "candidate_search_radius_m": 6000,
+  "thresholds": "Conservar núcleo CTT<225 K, escudo <241 K del prototipo; no optimizar acuerdo",
+  "changes_not_tested": ["Advección", "Interpolación temporal", "Uso de efemérides", "Clasificador definitivo"],
+  "source": "https://satpy.readthedocs.io/en/stable/api/satpy.modifiers.parallax.html"
+}

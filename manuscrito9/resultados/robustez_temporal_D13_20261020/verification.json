@@ -1,0 +1,25 @@
+{
+  "inputs_and_original_results_intact": {
+    "D:\\7_TANDA_2\\Piloto Rebentons\\Piloto Rebentons\\manuscrito8\\conveccion\\results\\art9_escalado\\c_tabla\\tabla.parquet": true,
+    "D:\\7_TANDA_2\\Piloto Rebentons\\Piloto Rebentons\\manuscrito9\\codigo\\g_robustez_temporal.py": true,
+    "D:\\7_TANDA_2\\Piloto Rebentons\\Piloto Rebentons\\manuscrito9\\codigo\\c_escalado.py": true,
+    "D:\\7_TANDA_2\\Piloto Rebentons\\Piloto Rebentons\\manuscrito8\\conveccion\\results\\art9_escalado\\c_escalado\\controles.json": true,
+    "D:\\7_TANDA_2\\Piloto Rebentons\\Piloto Rebentons\\manuscrito9\\PLAN_D13_ROBUSTEZ_TEMPORAL_20261020.md": true,
+    "D:\\7_TANDA_2\\Piloto Rebentons\\Piloto Rebentons\\manuscrito9\\resultados\\escalado\\resultados.json": true
+  },
+  "cells": 14,
+  "replicates_per_cell": 200,
+  "total_replicates": 2800,
+  "finite_all_metrics": true,
+  "baseline_point_estimates_reproduced": true,
+  "all_fixed_mixture_reduction_intervals_positive": true,
+  "compilation_log_critical_diagnostics": {
+    "main": [],
+    "supplementary": []
+  },
+  "pdf_sha256": {
+    "main": "f4ed2625c4b48ce60819ad606859dbc87c5c06f041f0c09187b75b86ec96b421",
+    "supplementary": "9ff6521a3258d34b8af07782da4b66cfc59588cdb7eae3702f2142112fbd5564"
+  },
+  "era5_recalculated": false
+}

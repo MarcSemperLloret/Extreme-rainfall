@@ -1,0 +1,128 @@
+{
+ "version": 5,
+ "created": "2026-10-10",
+ "status": "v5, 11 oct 2026, antes de entrenar y sin datos de radar de los años de prueba. Motivo: en el día de desarrollo 2018-10-19 la BTD de GridSat (6,7 um) no supera +2,5 K en CV (máximo 1,5-3,0 K), solo con datos satelitales. El umbral +2,5 K procede de un resumen de congreso con signo ambiguo; el artículo revisado del mismo grupo (Kotarba y Wojciechowska, 2025, AMT) da como óptimo europeo BTD = Tb6.7 - Tb11 > -2,5 K.",
+ "question": "¿Existe una regla basada solo en CLAAS (CTX+CMA) que reproduzca el área-tiempo de eco radar intenso sobre la Comunitat Valenciana con un sesgo estable entre años, estaciones y cambios de plataforma Meteosat / CDR-ICDR?",
+ "why_it_matters": "Solo si la respuesta es sí se puede extender un indicador de convección a 2004-2013, donde no hay radar. Si es no, el resultado alimenta un artículo de validación, no de tendencias.",
+ "reference_radar": {
+  "product": "OPERA DBZH máxima compuesta, rejilla nativa 2 km / 15 min (grid_9834313a041d711e)",
+  "years": "2014-2022 (2013 y 2023 solo si superan G1a; 2024-2025 excluidos por cambio de rejilla y procesado)",
+  "intense_echo_cell": "Celda observada dentro de un objeto conectado (8-vecinos) DBZH >= 35 dBZ con área >= 16 km2 y QIND disponible, como en catalogo_radar_satelite_desarrollo_20261009_v1",
+  "spatial_mask": "Celdas CV con >= 95 % de fotogramas esperados observados en cada año 2014-2022 (salida G1a: mascara_comun_2014_2022.npy)",
+  "unit": "Caja de 20 x 20 km (EPSG:3035) x 1 hora; variable = área-tiempo de eco intenso (km2 h). Agregados: día y estación sobre la máscara común.",
+  "no_storm_identity": "No se usan familias ni recuentos de tormentas: la prueba no depende del radio de enlace.",
+  "core_network_rule": "Se puntúan solo fotogramas cuyo compuesto incluye esval, esmur y espma (metadatos 'nodes'); satélite y radar se excluyen en los mismos instantes. Sensibilidad: con todos los fotogramas.",
+  "core_network_evidence": "G1a: fotogramas con los tres radares 92-96 % en 2014-2019, 76 % en 2020, 53 % en 2021, 80 % en 2022 (esmur ausente dic 2020-abr 2021, dic 2021, oct-nov 2022) y 43 % en 2023 (esval ausente mar-jun y nov-dic). Archivo red_nucleo_mensual.json."
+ },
+ "satellite_predictors": {
+  "source": "CLAAS-3 CTX (ctt, cth, ctp, quality, status_flag) + CMA (cma), 15 min, rejilla nativa SEVIRI",
+  "geometry": "Corrección de paralaje con CTH (paralaje_v1), tiempo real de píxel a <= 450 s del punto medio radar",
+  "features_per_box_hour": [
+   "fracción CTT < 225 K",
+   "fracción CTT < 241 K",
+   "fracción CTT < 253 K",
+   "CTT mínima",
+   "percentil 10 de CTT",
+   "desviación típica de CTT (textura)",
+   "CTH máxima",
+   "fracción CTP < 400 hPa",
+   "fracción nubosa CMA",
+   "enfriamiento de CTT mínima en 30 min",
+   "ángulo cenital solar"
+  ],
+  "forbidden_features": [
+   "año",
+   "mes",
+   "estación",
+   "día del año",
+   "plataforma",
+   "versión CDR/ICDR",
+   "cualquier variable radar o IMERG"
+  ],
+  "forbidden_reason": "Una regla que conoce el calendario o la plataforma puede absorber la deriva que la prueba debe medir."
+ },
+ "candidate_rules": {
+  "R0": "Área-tiempo CTT < 225 K x factor único calibrado (línea base actual)",
+  "R1": "Área-tiempo CTT < 241 K x factor único calibrado",
+  "R2": "HistGradientBoostingRegressor, pérdida Poisson, max_iter=300, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=200, semilla 20261010; sin búsqueda de hiperparámetros",
+  "selection": "Se elige la regla con mayor Spearman diario en validación cruzada por bloques mensuales dentro del entrenamiento. Se congela con hash antes de abrir pruebas. Las tres se informan en prueba.",
+  "R3": {
+   "source": "GridSat-B1 v02r01 (NOAA NCEI), irwin_cdr e irwvp, 0,07 grados, cada 3 h (00, 03, ..., 21 UTC)",
+   "R3a": "SENSIBILIDAD: igual con BTD > +2,5 K, lectura literal del resumen EGU26-4918; se espera que casi no detecte a la resolución de GridSat",
+   "R3b": "R3c con CAPE ERA5 > 500 J/kg, si ERA5 2014-2022 está completo antes de congelar",
+   "reference": "Kotarba y Wojciechowska (2025, AMT); Kotarba (2026, EGU26-4918)",
+   "geometry": "Sin corrección de paralaje propia; la rejilla GridSat se asigna a cajas de 20 km por el centro de celda. Limitación declarada.",
+   "evaluation_subset": "Cajas-hora cuyo intervalo radar contiene la hora sinóptica GridSat; R0 y R1 se evalúan también en ese mismo subconjunto para comparar en igualdad",
+   "selection": "R3 no compite en la selección de la regla principal; se informa como detector externo de referencia con los mismos M1 y M3",
+   "qc": "Usar solo imágenes cuyo satélite en el centro de la caja sea el principal a 0 grados (Meteosat-10 hasta 2018, Meteosat-11 después), según satid_ir. Las de satélites de reserva o de otras longitudes (Meteosat-7, -8 y -9; vistas oblicuas) y las que tienen >50 % de NaN se excluyen y se cuentan. Descarga: 26 296/26 296 imágenes con recibo; 13 con >50 % de NaN (2014-2015); Meteosat-10 -> Meteosat-11 en 2018 (403 imágenes de Meteosat-10 ese año).",
+   "R3c": "PRINCIPAL de R3: área-tiempo de celdas con BTD = irwvp - irwin_cdr > -2,5 K (óptimo europeo de Kotarba y Wojciechowska 2025, banda de 6,7 um, la misma de GridSat), x factor único calibrado en 2014-2016",
+   "threshold_choice": "Umbrales tomados de la literatura, no ajustados a radar. No se prueban otros."
+  }
+ },
+ "splits": {
+  "train": "2014-01-01 a 2016-12-31 (Meteosat-10, CDR)",
+  "T1_misma_plataforma": "2017-01-01 hasta el último día con Meteosat-10 según metadatos CLAAS",
+  "T2_cambio_plataforma": "Primer día con Meteosat-11 según metadatos CLAAS hasta 2020-12-31 (CDR)",
+  "T3_ICDR": "2021-01-01 a 2022-12-31, o desde la fecha CDR/ICDR que indiquen los metadatos",
+  "platform_dates_rule": "Las fechas de cambio se leen de los atributos de los ficheros, no de memoria; si no coinciden con lo esperado (Met-11 en febrero 2018, ICDR desde 2021) se registra y se usa lo leído.",
+  "excluded_from_scores": [
+   "2018-10-11",
+   "2018-10-18",
+   "2018-10-19",
+   "2018-10-20",
+   "2018-11-09",
+   "2018-11-16",
+   "2020-08-01"
+  ],
+  "reserved_event_check": "2019-09-05 y 2019-09-11 a 2019-09-14: se evalúan aparte, después de todo lo demás, como comprobación de un episodio extremo",
+  "blinding": "El script de evaluación se niega a leer CLAAS o eco radar de T1-T3 si no existe modelo_congelado.json con hash de regla, características y código."
+ },
+ "gates": {
+  "G1a_cobertura_radar": "Ciega al resultado. Pasa si la máscara común 2014-2022 cubre >= 70 % de las celdas CV y cada año tiene >= 95 % de fotogramas esperados. Resultado: PASA (máscara común 99,9 % de celdas CV; fotogramas >= 99,7 % en 2014-2022).",
+  "G1b_homogeneidad_radar": "Tras v2 y antes de CLAAS: (i) en fotogramas con red núcleo, cociente anual días con eco intenso radar / días con >= 20 mm en panel fijo AEMET, sin escalón > 0,15 en log; (ii) efecto de la ausencia de esmur o esval: cociente de eco intenso por día AEMET >= 20 mm en días con y sin el radar, por mitad sur/norte de CV. Si (i) falla, PARAR.",
+  "M1_habilidad_diaria": "En T1-T3: Spearman diario >= 0,80 entre área-tiempo predicha y observada, y CSI >= 0,50 para días activos (umbral = percentil 90 de días del entrenamiento).",
+  "M2_estabilidad": "L = log(suma satélite / suma radar) por periodo, con bootstrap por bloques semanales (2000 réplicas). Pasa si |L(T1)-L(train)|, |L(T2)-L(T1)| y |L(T3)-L(T2)| son <= 0,10 con IC 95 % dentro de +-0,20, y la pendiente anual de L en 2017-2022 es <= 0,02 en valor absoluto.",
+  "M3_regimen": "L por estación (DJF, MAM, JJA, SON) en T1-T3. Pasa si |L_estación - L_total| <= 0,20 para JJA y SON, que concentran el eco intenso. Régimen sinóptico con ERA5 (CAPE, Z500) es secundario y depende de que ERA5 2014-2022 esté descargado.",
+  "G1b_v2_resultado": "FALLA según su criterio; criterio declarado inválido (falla dentro de 2014-2019). Efecto de ausencia de esmur en sur de CV: detección 0,985 -> 0,80.",
+  "G1c_radar_pluviometro_avamet": {
+   "data": "AVAMET development 2019-2023 (2024 bloqueado, no se lee); precipitation_interval_mm; medias horas UTC completas según cadencia modal 5 o 10 min",
+   "semantics_checks": "(a) interval = diferencia del acumulado dentro del día; (b) sello al inicio o final del intervalo: se elige la variante con mayor reflectividad mediana en aguaceros, igual que la comprobación de fechas AEMET; se informan ambas",
+   "panel": "Estaciones dentro de CV con posición estable (<500 m) y >=80 % de medias horas completas en cada año 2019-2023",
+   "event": "Media hora con >=5 mm en estación del panel",
+   "radar": "Máximo DBZH en 3x3 celdas (6 km) alrededor de la estación en los fotogramas cuyo punto medio cae en la media hora; undetect = sin eco; nodata excluye; solo si todos los fotogramas tienen red núcleo",
+   "statistic": "Mediana anual del máximo DBZH en aguaceros; secundaria: fracción con >=35 dBZ",
+   "uncertainty": "Bootstrap por días (los aguaceros de un mismo día no son independientes), 2000 réplicas; ruido de mitades (días pares/impares) informado",
+   "criterion": "Delta_y = mediana_y - mediana conjunta 2019-2023. PASA si |Delta_y| <= 1,5 dB todos los años y semiamplitud IC95 <= 1,5 dB. FALLA si algún IC95 queda entero fuera de +-1,5 dB. INCONCLUSO en otro caso.",
+   "why_1_5_dB": "1,5 dB equivale a ~24 % en intensidad de lluvia con Z=aR^1,6; un error menor no movería apreciablemente el área >=35 dBZ frente a la variabilidad interanual",
+   "missing_radar": "Misma estadística con todos los fotogramas, separando aguaceros con y sin esmur (sur, lat<38,9) y con y sin esval",
+   "limit": "No cubre 2014-2018; para esos años solo hay AEMET diario y la composición de red (estable).",
+   "gauge_qc": "Sin usar radar: (1) excluir medias horas >120 mm; (2) excluir aguaceros sin ninguna otra estación del archivo a <=25 km con >=1 mm en la misma media hora.",
+   "reserved_dates": "Excluir 2019-09-05 y 2019-09-11..14. El primer cálculo G1c los incluyó por error (solo radar y pluviómetro; ningún dato satelital). Se declara."
+  }
+ },
+ "decisions": {
+  "GO_extension": "G1 + M1 + M2 + M3 pasan: diseñar la etapa 2 (puente 2004-2013 con AEMET) con otro protocolo fijado.",
+  "ARTICULO_VALIDACION": "G1 y M1 pasan pero falla M2 o M3: el resultado publicable es cuánto y cuándo falla el satélite frente al radar; no se calculan tendencias con CLAAS.",
+  "SOLO_RADAR": "M1 < 0,50 de Spearman: el satélite no sigue ni la variabilidad diaria; queda climatología radar 2014-2023 sin extensión.",
+  "PARAR": "G1a o G1b fallan: no hay referencia estable; revisar con otro radar o red antes de cualquier artículo.",
+  "priority": "Objetivo principal: artículo de validación (M1, M3). M2 se informa; solo decide si G1c PASA."
+ },
+ "stage2_outline_not_frozen": "Puente 2004-2013: panel fijo AEMET diario; comparar AUC y pendiente de calibración del indicador satelital frente a días >= 20 mm entre Met-8/9 (2004-2012) y Met-10/11 (2014-2022). Requiere CLAAS 2007-2013 y su propio protocolo.",
+ "data_required": {
+  "claas_blocks": "2014Q1-2022Q4, CTX + CMA = 72 bloques de la cola existente (results/fase07_adquisicion_valencia/cola_claas.json)",
+  "estimated_volume_GB": 160,
+  "estimate_basis": "Media de bloques 2004-2005 recibidos: CTX ~3,0 GB y CMA ~1,45 GB por trimestre",
+  "priority": "Primero 2014-2016 (24 bloques, ~53 GB, entrenamiento); después 2017-2022",
+  "radar": "Ya descargado",
+  "aemet": "Ya descargado"
+ },
+ "limits": [
+  "El cruce Met-10 a Met-11 y CDR a ICDR es evidencia parcial: no prueba la estabilidad de Met-8/9 antes de 2013.",
+  "DBZH máxima no es lluvia superficial ni etiqueta convectiva; el objetivo es eco intenso, no convección verdadera.",
+  "Los umbrales de M1-M3 son convenciones fijadas aquí antes de ver datos; no se relajan después.",
+  "T3 pierde gran parte de SON 2022 por ausencia de esmur; M3 en T3 tendrá menos potencia y se informa con su intervalo.",
+  "Una tendencia solo radar 2013-2023 no es válida sin la regla de red núcleo: la red cambia justo en 2020-2023."
+ ],
+ "previous_version_sha256": "66431e39fb528f1e8474e559a3cb6c6eef8055da7a0638bd015baf0f7d22854e",
+ "why_v3": "El criterio G1b de v2 no podía pasar ni en los años de referencia: el cociente diario mezcla tipo de tiempo y sensibilidad radar. Se sustituye por una comparación radar-pluviómetro condicionada a aguacero, con su precisión medida antes del veredicto."
+}

@@ -1,0 +1,35 @@
+{
+ "ES51|dewpoint_permuted_full": {
+  "share_ci_includes_0": 0.885,
+  "n_permutations": 200,
+  "passed": false
+ },
+ "ES51|type_permuted_H1": {
+  "share_ci_includes_0": 0.97,
+  "n_permutations": 200,
+  "passed": true
+ },
+ "ES52|dewpoint_permuted_full": {
+  "share_ci_includes_0": 0.94,
+  "n_permutations": 200,
+  "passed": true
+ },
+ "ES52|type_permuted_H1": {
+  "share_ci_includes_0": 0.98,
+  "n_permutations": 200,
+  "passed": true
+ },
+ "all_passed": false,
+ "ES51|dewpoint_permuted_within_month_DIAGNOSTIC": {
+  "mean_rate": 3.972944120298452,
+  "p2_5": 3.8833995531911176,
+  "p97_5": 4.065046117880521,
+  "n": 200
+ },
+ "ES52|dewpoint_permuted_within_month_DIAGNOSTIC": {
+  "mean_rate": 6.9488564745028745,
+  "p2_5": 6.821109209670865,
+  "p97_5": 7.0770769979755555,
+  "n": 200
+ }
+}

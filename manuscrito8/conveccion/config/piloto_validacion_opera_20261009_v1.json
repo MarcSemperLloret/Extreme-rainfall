@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "status": "Development pilot fixed before reading new full-day OPERA fields; dates and thermal rules previously explored. Not independent confirmation.",
+  "dates": ["2018-10-18", "2018-10-19", "2018-10-20", "2018-11-16", "2020-08-01"],
+  "held_out_excluded": ["2019-09-05", "2019-09-11", "2019-09-12", "2019-09-13", "2019-09-14", "AVAMET locked/2024"],
+  "cloud": {
+    "shield_K": 241,
+    "core_K": 225,
+    "minimum_shield_area_km2": 100,
+    "minimum_core_area_km2": 100,
+    "minimum_observed_span_minutes": 45,
+    "minimum_overlap_fraction_smaller": 0.2,
+    "connectivity": 8,
+    "parallax": "Existing CLAAS CTH geometric correction; clear pixels use zero height; no advection.",
+    "tracking": "Untranslated adjacent-scan overlap graph; retain split/merge families and boundary flags, not independent storm counts. Selected families are retrospective diagnostics, not real-time predictions."
+  },
+  "radar": {
+    "thresholds_dBZ": [20, 35],
+    "primary_quality": "Finite DBZH or explicit undetect, not nodata; QIND finite and in [0,1]",
+    "sensitivity_minimum_QIND": 0.5,
+    "maximum_time_residual_seconds": 450,
+    "matching": "Closest acquisition-window midpoint; accept only cloud pixel acquisition time inside documented radar window. Cloud centre mapped to native radar cell.",
+    "minimum_supported_apparent_area_km2": 25,
+    "meaning": "20/35 dBZ are echo-support diagnostics, NOT labelled convective truth or rain rates."
+  },
+  "surface": {
+    "source": "Existing repaired AVAMET development archive; source payload data ini dates",
+    "day_utc": "2020-08-01",
+    "cadences_minutes": [5, 10],
+    "minimum_station_cadence_fraction": 0.9,
+    "common_bin_minutes": 30,
+    "require_complete_bin": true,
+    "timing_variants": ["timestamp_is_interval_start", "timestamp_is_interval_end"],
+    "cloud_search_radius_m": 4000,
+    "meaning": "Positive original precipitation field supports recent surface rain; no beta or intensity conversion until interval semantics and instrument QC are confirmed."
+  },
+  "acceptance": {
+    "advance_to_trends": false,
+    "purpose": "Evaluate feasibility and discrepancies; do not tune thresholds or certify an event classifier from selected cases.",
+    "requirements_for_next_gate": ["Label independent events and genuine negative controls", "Quantify event-level precision/recall on a frozen held-out design", "Assess field quality and historical product discontinuities", "Ensure sufficient spatial margins and observation coverage"]
+  }
+}

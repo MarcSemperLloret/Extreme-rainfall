@@ -1,0 +1,1329 @@
+{
+ "plan": "PLAN_D16_CONTROL_ESTACIONAL_20261024.md",
+ "code_sha256": "28283a83891c35b6762318ab78be3fc1e7e3c4b9127498e5ee9cf251855662fa",
+ "table_sha256": "6c993ab6e24ab5043b7cd28d17622e0d762397fd38e89f5c317266c9afecc5f7",
+ "season_composition": {
+  "ES51|lightning|convective": {
+   "DJF": 0.04,
+   "MAM": 0.195,
+   "JJA": 0.412,
+   "SON": 0.352
+  },
+  "ES51|lightning|stratiform": {
+   "DJF": 0.396,
+   "MAM": 0.349,
+   "JJA": 0.033,
+   "SON": 0.221
+  },
+  "ES51|lightning_px|convective": {
+   "DJF": 0.036,
+   "MAM": 0.19,
+   "JJA": 0.428,
+   "SON": 0.345
+  },
+  "ES51|lightning_px|stratiform": {
+   "DJF": 0.395,
+   "MAM": 0.347,
+   "JJA": 0.033,
+   "SON": 0.225
+  },
+  "ES51|radar|convective": {
+   "DJF": 0.101,
+   "MAM": 0.254,
+   "JJA": 0.381,
+   "SON": 0.265
+  },
+  "ES51|radar|stratiform": {
+   "DJF": 0.386,
+   "MAM": 0.332,
+   "JJA": 0.024,
+   "SON": 0.258
+  },
+  "ES51|combined|convective": {
+   "DJF": 0.09,
+   "MAM": 0.236,
+   "JJA": 0.345,
+   "SON": 0.329
+  },
+  "ES51|combined|stratiform": {
+   "DJF": 0.41,
+   "MAM": 0.341,
+   "JJA": 0.021,
+   "SON": 0.228
+  },
+  "ES52|lightning|convective": {
+   "DJF": 0.063,
+   "MAM": 0.209,
+   "JJA": 0.279,
+   "SON": 0.449
+  },
+  "ES52|lightning|stratiform": {
+   "DJF": 0.319,
+   "MAM": 0.398,
+   "JJA": 0.03,
+   "SON": 0.252
+  },
+  "ES52|lightning_px|convective": {
+   "DJF": 0.06,
+   "MAM": 0.202,
+   "JJA": 0.29,
+   "SON": 0.448
+  },
+  "ES52|lightning_px|stratiform": {
+   "DJF": 0.319,
+   "MAM": 0.398,
+   "JJA": 0.03,
+   "SON": 0.253
+  },
+  "ES52|radar|convective": {
+   "DJF": 0.113,
+   "MAM": 0.227,
+   "JJA": 0.22,
+   "SON": 0.44
+  },
+  "ES52|radar|stratiform": {
+   "DJF": 0.306,
+   "MAM": 0.39,
+   "JJA": 0.046,
+   "SON": 0.257
+  },
+  "ES52|combined|convective": {
+   "DJF": 0.099,
+   "MAM": 0.22,
+   "JJA": 0.22,
+   "SON": 0.46
+  },
+  "ES52|combined|stratiform": {
+   "DJF": 0.325,
+   "MAM": 0.409,
+   "JJA": 0.036,
+   "SON": 0.23
+  }
+ },
+ "cells": {
+  "ES51|centred": {
+   "n": 211360,
+   "n_common": 211844,
+   "seed": 20261224,
+   "replicates": 1000,
+   "summary": {
+    "pooled": {
+     "estimate": 9.716207464542382,
+     "ci95": [
+      7.75051540630915,
+      11.65155765502421
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|convective": {
+     "estimate": 8.732453136079577,
+     "ci95": [
+      6.335242939967742,
+      11.147470370046989
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|stratiform": {
+     "estimate": 6.58899268893014,
+     "ci95": [
+      4.683253305870728,
+      8.709149361999192
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|observed": {
+     "estimate": 9.801112668932177,
+     "ci95": [
+      7.778740728349168,
+      11.814708439281855
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|fixed": {
+     "estimate": 7.681486830999407,
+     "ci95": [
+      5.9065264547483824,
+      9.23935240721245
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|reduction": {
+     "estimate": 2.1196258379327704,
+     "ci95": [
+      1.0158104443080618,
+      3.5418633120419747
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|convective": {
+     "estimate": 8.602509317866103,
+     "ci95": [
+      6.519071773236933,
+      11.275062835148871
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|stratiform": {
+     "estimate": 6.63734637490252,
+     "ci95": [
+      4.6428124008148925,
+      8.719461292805654
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|observed": {
+     "estimate": 9.737349077270196,
+     "ci95": [
+      7.774323057976628,
+      11.820104713004586
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|fixed": {
+     "estimate": 7.731722315832168,
+     "ci95": [
+      5.962616380517634,
+      9.260837561746627
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|reduction": {
+     "estimate": 2.0056267614380276,
+     "ci95": [
+      0.9727487058632762,
+      3.455478188973063
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|convective": {
+     "estimate": 8.032968812405471,
+     "ci95": [
+      6.021828332388423,
+      11.290636760343615
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|stratiform": {
+     "estimate": 5.482218748483736,
+     "ci95": [
+      2.207589729162303,
+      8.133638869796505
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|observed": {
+     "estimate": 10.425244983114501,
+     "ci95": [
+      8.383286199060631,
+      12.51249180412514
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|fixed": {
+     "estimate": 7.536958909178626,
+     "ci95": [
+      5.6984350512270385,
+      9.453875481379171
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|reduction": {
+     "estimate": 2.888286073935875,
+     "ci95": [
+      1.7173381959978158,
+      4.304682893347321
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|convective": {
+     "estimate": 8.111614973233582,
+     "ci95": [
+      6.266577830626167,
+      10.990953333825077
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|stratiform": {
+     "estimate": 3.7411839923367163,
+     "ci95": [
+      1.27600305989376,
+      6.502698431388901
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|observed": {
+     "estimate": 10.955636487754461,
+     "ci95": [
+      8.86428260495358,
+      12.910352707783721
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|fixed": {
+     "estimate": 7.516377975751687,
+     "ci95": [
+      5.868959695569507,
+      9.609292207223302
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|reduction": {
+     "estimate": 3.439258512002774,
+     "ci95": [
+      1.8148436720536532,
+      4.6899710326749915
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px-lightning|convective": {
+     "estimate": -0.12994381821347467,
+     "ci95": [
+      -0.47934679330709795,
+      0.7271184361259209
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.774
+    },
+    "lightning_px-lightning|stratiform": {
+     "estimate": 0.04835368597237988,
+     "ci95": [
+      -0.19737913901319737,
+      0.20929575905245298
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.908
+    },
+    "lightning_px-lightning|reduction": {
+     "estimate": -0.11399907649474272,
+     "ci95": [
+      -0.3440005984293748,
+      0.25304230025399
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.672
+    },
+    "lightning_px-lightning|gap": {
+     "estimate": -0.17829750418585455,
+     "ci95": [
+      -0.5553188136673198,
+      0.7465750136522122
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.812
+    },
+    "radar-lightning|convective": {
+     "estimate": -0.6994843236741062,
+     "ci95": [
+      -1.8585850971274098,
+      1.2870708026553328
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.658
+    },
+    "radar-lightning|stratiform": {
+     "estimate": -1.1067739404464039,
+     "ci95": [
+      -3.3506403180161253,
+      0.19362285257211578
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.104
+    },
+    "radar-lightning|reduction": {
+     "estimate": 0.7686602360031047,
+     "ci95": [
+      -0.2510630620873678,
+      1.6769054696348773
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.152
+    },
+    "radar-lightning|gap": {
+     "estimate": 0.4072896167722977,
+     "ci95": [
+      -1.4191320830905685,
+      3.7804467529283388
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.392
+    },
+    "combined-lightning|convective": {
+     "estimate": -0.6208381628459954,
+     "ci95": [
+      -1.592165001270354,
+      1.041839163249405
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.588
+    },
+    "combined-lightning|stratiform": {
+     "estimate": -2.8478086965934235,
+     "ci95": [
+      -4.050877541558952,
+      -1.6233995243632806
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.000999000999000999
+    },
+    "combined-lightning|reduction": {
+     "estimate": 1.3196326740700037,
+     "ci95": [
+      0.08408746256864534,
+      1.8677138125676838
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.038
+    },
+    "combined-lightning|gap": {
+     "estimate": 2.226970533747428,
+     "ci95": [
+      0.570688393824631,
+      4.384494633195494
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.01
+    }
+   }
+  },
+  "ES52|centred": {
+   "n": 317687,
+   "n_common": 356682,
+   "seed": 20261324,
+   "replicates": 1000,
+   "summary": {
+    "pooled": {
+     "estimate": 7.706206227462276,
+     "ci95": [
+      6.017300358863132,
+      10.443947805942432
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|convective": {
+     "estimate": 7.438440597600282,
+     "ci95": [
+      2.6406354785585835,
+      11.963913296341852
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|stratiform": {
+     "estimate": 6.608511360604741,
+     "ci95": [
+      4.295621253696255,
+      9.999088636727413
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|observed": {
+     "estimate": 8.516743310833942,
+     "ci95": [
+      6.60736606153258,
+      11.761089306212522
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|fixed": {
+     "estimate": 5.247193275518147,
+     "ci95": [
+      3.642053964119865,
+      8.283095133886512
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|reduction": {
+     "estimate": 3.2695500353157945,
+     "ci95": [
+      1.3599211867172174,
+      5.524428856225283
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|convective": {
+     "estimate": 6.540526972174021,
+     "ci95": [
+      1.6208726794852786,
+      11.227862578529475
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|stratiform": {
+     "estimate": 6.657345405377435,
+     "ci95": [
+      4.349456029587463,
+      10.099671811870005
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|observed": {
+     "estimate": 8.698002887498713,
+     "ci95": [
+      6.837448713069515,
+      11.856479469499282
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|fixed": {
+     "estimate": 5.312362606330279,
+     "ci95": [
+      3.7271578297763326,
+      8.411966504787832
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|reduction": {
+     "estimate": 3.3856402811684347,
+     "ci95": [
+      1.5242982924078097,
+      5.641032840998755
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|convective": {
+     "estimate": 7.911734929190284,
+     "ci95": [
+      4.10532563009072,
+      10.906360188066982
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|stratiform": {
+     "estimate": 2.1577734037172336,
+     "ci95": [
+      -0.8763883325781252,
+      5.457392626177698
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|observed": {
+     "estimate": 8.5198306583391,
+     "ci95": [
+      6.49303171501566,
+      11.710011484846957
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|fixed": {
+     "estimate": 3.2429373042674348,
+     "ci95": [
+      1.721233140716379,
+      6.460261968772889
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|reduction": {
+     "estimate": 5.276893354071665,
+     "ci95": [
+      3.1935002621470034,
+      7.367545745842878
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|convective": {
+     "estimate": 7.608672775521108,
+     "ci95": [
+      4.285814217461072,
+      10.746314135643606
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|stratiform": {
+     "estimate": 2.1306769375807777,
+     "ci95": [
+      -0.9646768981494294,
+      5.738722627179444
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|observed": {
+     "estimate": 8.7855346822316,
+     "ci95": [
+      6.537474944952411,
+      11.953851361143538
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|fixed": {
+     "estimate": 3.2385718211522807,
+     "ci95": [
+      1.6817201716688208,
+      6.209018560823471
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|reduction": {
+     "estimate": 5.546962861079319,
+     "ci95": [
+      3.1582958543923225,
+      8.00001918853749
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px-lightning|convective": {
+     "estimate": -0.897913625426261,
+     "ci95": [
+      -2.295313616493242,
+      0.4607734492338589
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.206
+    },
+    "lightning_px-lightning|stratiform": {
+     "estimate": 0.04883404477269426,
+     "ci95": [
+      -0.08273701465848436,
+      0.297291291633151
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.284
+    },
+    "lightning_px-lightning|reduction": {
+     "estimate": 0.11609024585264027,
+     "ci95": [
+      -0.6330972771168591,
+      0.6405136754379502
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.692
+    },
+    "lightning_px-lightning|gap": {
+     "estimate": -0.9467476701989552,
+     "ci95": [
+      -2.455118349251177,
+      0.42399616888232383
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.178
+    },
+    "radar-lightning|convective": {
+     "estimate": 0.4732943315900018,
+     "ci95": [
+      -2.9928237154075026,
+      3.9643591527435604
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.938
+    },
+    "radar-lightning|stratiform": {
+     "estimate": -4.450737956887507,
+     "ci95": [
+      -6.521493714323366,
+      -2.8571640171988393
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.000999000999000999
+    },
+    "radar-lightning|reduction": {
+     "estimate": 2.0073433187558702,
+     "ci95": [
+      0.05725863670209579,
+      3.768186295684609
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.044
+    },
+    "radar-lightning|gap": {
+     "estimate": 4.924032288477509,
+     "ci95": [
+      1.0303246072489425,
+      8.992986140344057
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.004
+    },
+    "combined-lightning|convective": {
+     "estimate": 0.170232177920826,
+     "ci95": [
+      -3.2103584461666546,
+      3.450340687540174
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.82
+    },
+    "combined-lightning|stratiform": {
+     "estimate": -4.477834423023963,
+     "ci95": [
+      -6.423150489722427,
+      -2.812707496574789
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.000999000999000999
+    },
+    "combined-lightning|reduction": {
+     "estimate": 2.277412825763524,
+     "ci95": [
+      0.9548224270939241,
+      4.0069098591289185
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.002
+    },
+    "combined-lightning|gap": {
+     "estimate": 4.648066600944789,
+     "ci95": [
+      1.2401318098666771,
+      8.433241232296917
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.012
+    }
+   }
+  },
+  "ES51|son": {
+   "n": 55969,
+   "n_common": 211844,
+   "seed": 20261324,
+   "replicates": 1000,
+   "summary": {
+    "pooled": {
+     "estimate": 10.925930517339166,
+     "ci95": [
+      9.474577575739895,
+      12.111724750548149
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|convective": {
+     "estimate": 9.750296590101804,
+     "ci95": [
+      5.637490771351204,
+      16.16331815323273
+     ],
+     "n_finite": 999,
+     "p_two_sided": null
+    },
+    "lightning|stratiform": {
+     "estimate": 7.528157347182196,
+     "ci95": [
+      5.899280082012235,
+      8.783937432813863
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|observed": {
+     "estimate": 11.767961676423756,
+     "ci95": [
+      9.868761122283054,
+      13.400073168310644
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|fixed": {
+     "estimate": 8.815212057306688,
+     "ci95": [
+      6.029276041816447,
+      9.790013790790448
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|reduction": {
+     "estimate": 2.9527496191170677,
+     "ci95": [
+      1.7306596127862601,
+      6.137406678691126
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|convective": {
+     "estimate": 10.51968029325472,
+     "ci95": [
+      5.690742801585681,
+      16.727280181847107
+     ],
+     "n_finite": 998,
+     "p_two_sided": null
+    },
+    "lightning_px|stratiform": {
+     "estimate": 7.2149502858871895,
+     "ci95": [
+      5.608936310469191,
+      8.351239633997261
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|observed": {
+     "estimate": 12.019936279406917,
+     "ci95": [
+      10.736089264012724,
+      14.302220343566596
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|fixed": {
+     "estimate": 8.492343292062454,
+     "ci95": [
+      5.7680193379100135,
+      9.708492892443834
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|reduction": {
+     "estimate": 3.5275929873444625,
+     "ci95": [
+      2.366392914719939,
+      6.9874144327071805
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|convective": {
+     "estimate": 11.659878107740784,
+     "ci95": [
+      3.4966622131518488,
+      16.678280709878123
+     ],
+     "n_finite": 999,
+     "p_two_sided": null
+    },
+    "radar|stratiform": {
+     "estimate": 3.9173004035398806,
+     "ci95": [
+      1.8512316080366582,
+      5.516937387875391
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|observed": {
+     "estimate": 12.772811105052707,
+     "ci95": [
+      10.927126435403228,
+      14.626666896005975
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|fixed": {
+     "estimate": 8.854331666280512,
+     "ci95": [
+      6.2902903215905095,
+      10.272348859141184
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|reduction": {
+     "estimate": 3.918479438772195,
+     "ci95": [
+      2.1507616351669627,
+      6.88310318902203
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|convective": {
+     "estimate": 7.910757261495771,
+     "ci95": [
+      6.091543334243853,
+      13.173442056075585
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|stratiform": {
+     "estimate": 3.8837521373725536,
+     "ci95": [
+      2.0206145032969527,
+      5.1715014804429185
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|observed": {
+     "estimate": 12.108666504855803,
+     "ci95": [
+      10.013080412755464,
+      13.789055755022527
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|fixed": {
+     "estimate": 9.1522477740269,
+     "ci95": [
+      6.405215780751265,
+      10.313779765654846
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|reduction": {
+     "estimate": 2.9564187308289025,
+     "ci95": [
+      1.4993667542988638,
+      5.988200675081035
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px-lightning|convective": {
+     "estimate": 0.7693837031529149,
+     "ci95": [
+      -2.4475838275086597,
+      2.987070036545896
+     ],
+     "n_finite": 998,
+     "p_two_sided": 0.5270541082164328
+    },
+    "lightning_px-lightning|stratiform": {
+     "estimate": -0.31320706129500664,
+     "ci95": [
+      -0.9674973491376212,
+      0.03802710989530659
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.094
+    },
+    "lightning_px-lightning|reduction": {
+     "estimate": 0.5748433682273948,
+     "ci95": [
+      -0.4083785248838722,
+      3.5025954657491956
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.184
+    },
+    "lightning_px-lightning|gap": {
+     "estimate": 1.0825907644479216,
+     "ci95": [
+      -2.326101052018959,
+      3.4724487087454086
+     ],
+     "n_finite": 998,
+     "p_two_sided": 0.342685370741483
+    },
+    "radar-lightning|convective": {
+     "estimate": 1.9095815176389799,
+     "ci95": [
+      -6.135100350890858,
+      5.3513172687471755
+     ],
+     "n_finite": 998,
+     "p_two_sided": 0.6653306613226453
+    },
+    "radar-lightning|stratiform": {
+     "estimate": -3.6108569436423155,
+     "ci95": [
+      -5.565649231967275,
+      -1.5820182299915053
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.002
+    },
+    "radar-lightning|reduction": {
+     "estimate": 0.9657298196551274,
+     "ci95": [
+      -2.3363772462759522,
+      3.9722236033803004
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.562
+    },
+    "radar-lightning|gap": {
+     "estimate": 5.520438461281295,
+     "ci95": [
+      -3.0218564621697546,
+      9.338232524905607
+     ],
+     "n_finite": 998,
+     "p_two_sided": 0.16432865731462926
+    },
+    "combined-lightning|convective": {
+     "estimate": -1.8395393286060333,
+     "ci95": [
+      -6.061508758760894,
+      1.5059458691320027
+     ],
+     "n_finite": 999,
+     "p_two_sided": 0.44244244244244246
+    },
+    "combined-lightning|stratiform": {
+     "estimate": -3.6444052098096424,
+     "ci95": [
+      -5.435355441964546,
+      -1.941133969963039
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.000999000999000999
+    },
+    "combined-lightning|reduction": {
+     "estimate": 0.003669111711834816,
+     "ci95": [
+      -2.5075269797054713,
+      1.007140684655293
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.834
+    },
+    "combined-lightning|gap": {
+     "estimate": 1.8048658812036091,
+     "ci95": [
+      -2.561346201140486,
+      5.840113954922813
+     ],
+     "n_finite": 999,
+     "p_two_sided": 0.2922922922922923
+    }
+   }
+  },
+  "ES52|son": {
+   "n": 107083,
+   "n_common": 356682,
+   "seed": 20261424,
+   "replicates": 1000,
+   "summary": {
+    "pooled": {
+     "estimate": 10.688742974762079,
+     "ci95": [
+      8.417001856458192,
+      14.380623339068206
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|convective": {
+     "estimate": 3.1889606217833544,
+     "ci95": [
+      0.0132544134924978,
+      10.1084511283431
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|stratiform": {
+     "estimate": 8.319834472997268,
+     "ci95": [
+      3.643019717476105,
+      13.412848090960154
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|observed": {
+     "estimate": 13.13991791104543,
+     "ci95": [
+      10.807072676423987,
+      16.98418465448158
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|fixed": {
+     "estimate": 3.8154101644455984,
+     "ci95": [
+      2.3233666178049512,
+      7.856374082350158
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning|reduction": {
+     "estimate": 9.324507746599831,
+     "ci95": [
+      5.542729694942919,
+      10.999655549004025
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|convective": {
+     "estimate": 2.644111549317829,
+     "ci95": [
+      0.023477973414212674,
+      10.62014748166051
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|stratiform": {
+     "estimate": 8.31324145382819,
+     "ci95": [
+      4.068838749916782,
+      13.081561600483598
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|observed": {
+     "estimate": 13.203827209124386,
+     "ci95": [
+      10.835925144891334,
+      16.743449105604263
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|fixed": {
+     "estimate": 4.104702983485287,
+     "ci95": [
+      2.969650261019141,
+      8.223989787943244
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px|reduction": {
+     "estimate": 9.099124225639098,
+     "ci95": [
+      5.337684617419932,
+      10.851226659660078
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|convective": {
+     "estimate": 2.431924245820194,
+     "ci95": [
+      -0.7594674580124691,
+      9.7720861650101
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|stratiform": {
+     "estimate": 0.7713535717171816,
+     "ci95": [
+      -2.2068589812149617,
+      5.612175857858008
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|observed": {
+     "estimate": 13.656982118523796,
+     "ci95": [
+      11.076106508862665,
+      17.123981959062203
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|fixed": {
+     "estimate": 5.492368530248459,
+     "ci95": [
+      2.8033210457639712,
+      8.04791966280965
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "radar|reduction": {
+     "estimate": 8.164613588275337,
+     "ci95": [
+      4.920171905672009,
+      11.336271945125715
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|convective": {
+     "estimate": 3.9766382080192564,
+     "ci95": [
+      0.43084588815510694,
+      8.973371463505867
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|stratiform": {
+     "estimate": 0.7782103094540194,
+     "ci95": [
+      -3.4902845313097157,
+      5.938363591134687
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|observed": {
+     "estimate": 13.657490118910488,
+     "ci95": [
+      11.625000118031288,
+      16.899004982090915
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|fixed": {
+     "estimate": 4.306324319773802,
+     "ci95": [
+      2.8664005691125363,
+      7.308970642585899
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "combined|reduction": {
+     "estimate": 9.351165799136686,
+     "ci95": [
+      6.6074061887473485,
+      11.31088821360299
+     ],
+     "n_finite": 1000,
+     "p_two_sided": null
+    },
+    "lightning_px-lightning|convective": {
+     "estimate": -0.5448490724655253,
+     "ci95": [
+      -1.330203857674932,
+      1.9743442141202292
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.724
+    },
+    "lightning_px-lightning|stratiform": {
+     "estimate": -0.0065930191690775075,
+     "ci95": [
+      -0.39923618682462086,
+      0.8055151788913151
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.722
+    },
+    "lightning_px-lightning|reduction": {
+     "estimate": -0.2253835209607331,
+     "ci95": [
+      -1.7296459732284626,
+      1.2195247098428332
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.806
+    },
+    "lightning_px-lightning|gap": {
+     "estimate": -0.5382560532964478,
+     "ci95": [
+      -1.5026873744238376,
+      1.9516175727999296
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.652
+    },
+    "radar-lightning|convective": {
+     "estimate": -0.7570363759631604,
+     "ci95": [
+      -4.989404421759392,
+      2.1628335510072145
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.514
+    },
+    "radar-lightning|stratiform": {
+     "estimate": -7.548480901280087,
+     "ci95": [
+      -10.754807658554645,
+      -3.496696485859986
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.000999000999000999
+    },
+    "radar-lightning|reduction": {
+     "estimate": -1.1598941583244944,
+     "ci95": [
+      -3.6644311446618967,
+      3.0853464761272122
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.886
+    },
+    "radar-lightning|gap": {
+     "estimate": 6.791444525316926,
+     "ci95": [
+      0.7423936552917154,
+      11.227752420536108
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.02
+    },
+    "combined-lightning|convective": {
+     "estimate": 0.787677586235902,
+     "ci95": [
+      -2.835595718032797,
+      2.3777990328119727
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.876
+    },
+    "combined-lightning|stratiform": {
+     "estimate": -7.541624163543249,
+     "ci95": [
+      -11.154115483148892,
+      -3.455506619431753
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.000999000999000999
+    },
+    "combined-lightning|reduction": {
+     "estimate": 0.02665805253685427,
+     "ci95": [
+      -1.6758028805807135,
+      3.157633686114828
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.584
+    },
+    "combined-lightning|gap": {
+     "estimate": 8.329301749779152,
+     "ci95": [
+      2.2403770033249217,
+      12.07405949128268
+     ],
+     "n_finite": 1000,
+     "p_two_sided": 0.004
+    }
+   }
+  }
+ },
+ "criterion_survives": {
+  "ES51": false,
+  "ES52": true
+ }
+}

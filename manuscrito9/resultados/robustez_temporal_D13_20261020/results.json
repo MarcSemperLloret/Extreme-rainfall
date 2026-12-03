@@ -1,0 +1,1973 @@
+{
+  "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+  "cells": {
+    "ES51|common_calendar": {
+      "region": "ES51",
+      "scenario": "common_calendar",
+      "seed": 2026102006,
+      "replicates": 200,
+      "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+      "calibration_factor": 1.01676313898658,
+      "first_interval": "2024-07-05 04:30:00",
+      "last_interval": "2026-10-15 03:30:00",
+      "wet_intervals": 50212,
+      "wet_days": 241,
+      "stations": 172,
+      "classes": {
+        "stratiform": 22046,
+        "convective": 16188,
+        "ambiguous": 11978
+      },
+      "intervals_by_month": {
+        "2024-07": 1578,
+        "2024-08": 3290,
+        "2024-09": 10809,
+        "2024-10": 5595,
+        "2025-07": 4530,
+        "2025-08": 4218,
+        "2025-09": 5308,
+        "2025-10": 1971,
+        "2026-07": 471,
+        "2026-08": 2907,
+        "2026-09": 3089,
+        "2026-10": 6446
+      },
+      "dewpoint_p01_p99": [
+        3.1166666666666623,
+        22.55284215623185
+      ],
+      "metrics": {
+        "pooled": {
+          "estimate": 7.965049535617341,
+          "ci95": [
+            6.294149503774136,
+            9.57192930692489
+          ],
+          "finite_replicates": 200
+        },
+        "convective": {
+          "estimate": 5.365119827895071,
+          "ci95": [
+            3.5802109073202812,
+            7.682008522260914
+          ],
+          "finite_replicates": 200
+        },
+        "stratiform": {
+          "estimate": 6.963931902471954,
+          "ci95": [
+            3.7075216127290958,
+            8.517967887920749
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_convective": {
+          "estimate": 2.5999297077222705,
+          "ci95": [
+            0.7517682591460617,
+            3.929453924327389
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_stratiform": {
+          "estimate": 1.0011176331453875,
+          "ci95": [
+            -0.981542349881678,
+            4.313765528127414
+          ],
+          "finite_replicates": 200
+        },
+        "q2_observed": {
+          "estimate": 8.28138138621246,
+          "ci95": [
+            6.603989215474698,
+            9.775837558409108
+          ],
+          "finite_replicates": 200
+        },
+        "q2_fixed": {
+          "estimate": 6.377714196359818,
+          "ci95": [
+            4.677108781220948,
+            7.524014713903545
+          ],
+          "finite_replicates": 200
+        },
+        "q2_difference": {
+          "estimate": 1.9036671898526425,
+          "ci95": [
+            1.1159133861901278,
+            3.094396519174027
+          ],
+          "finite_replicates": 200
+        },
+        "q2_type_mean": {
+          "estimate": 6.0692859484890445,
+          "ci95": [
+            4.497028097595449,
+            7.42882558066105
+          ],
+          "finite_replicates": 200
+        },
+        "q2_denominator": {
+          "estimate": 2.2120954377234163,
+          "ci95": [
+            0.8240616258325403,
+            3.6665442404995314
+          ],
+          "finite_replicates": 200
+        },
+        "q2_share": {
+          "estimate": 0.8605719072463738,
+          "ci95": [
+            0.44462828744956945,
+            2.220731181325289
+          ],
+          "finite_replicates": 200
+        },
+        "ratio_diagnostics": {
+          "denominator_ci_includes_zero": false,
+          "denominator_nonpositive_fraction": 0.0,
+          "note": "Percentile ratio interval is descriptive and unreliable if its denominator crosses zero; never clipped to [0,1]."
+        }
+      },
+      "elapsed_seconds": 11.384279599995352
+    },
+    "ES51|full": {
+      "region": "ES51",
+      "scenario": "full",
+      "seed": 2026102000,
+      "replicates": 200,
+      "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+      "calibration_factor": 1.01676313898658,
+      "first_interval": "2024-07-05 04:30:00",
+      "last_interval": "2026-10-15 03:30:00",
+      "wet_intervals": 218469,
+      "wet_days": 708,
+      "stations": 172,
+      "classes": {
+        "stratiform": 161959,
+        "ambiguous": 28497,
+        "convective": 28013
+      },
+      "intervals_by_month": {
+        "2024-07": 1578,
+        "2024-08": 3290,
+        "2024-09": 10809,
+        "2024-10": 15924,
+        "2024-11": 7679,
+        "2024-12": 5625,
+        "2025-01": 3344,
+        "2025-02": 6221,
+        "2025-03": 27997,
+        "2025-04": 7635,
+        "2025-05": 8301,
+        "2025-06": 1803,
+        "2025-07": 5135,
+        "2025-08": 4218,
+        "2025-09": 5308,
+        "2025-10": 5864,
+        "2025-11": 5860,
+        "2025-12": 18919,
+        "2026-01": 23497,
+        "2026-02": 9480,
+        "2026-03": 12055,
+        "2026-04": 5847,
+        "2026-05": 7158,
+        "2026-06": 2009,
+        "2026-07": 471,
+        "2026-08": 2907,
+        "2026-09": 3089,
+        "2026-10": 6446
+      },
+      "dewpoint_p01_p99": [
+        -9.591089608031087,
+        20.948988177535846
+      ],
+      "metrics": {
+        "pooled": {
+          "estimate": 9.612125322853803,
+          "ci95": [
+            8.866013574747745,
+            10.278124918766157
+          ],
+          "finite_replicates": 200
+        },
+        "convective": {
+          "estimate": 7.380956435633723,
+          "ci95": [
+            6.247253600966885,
+            8.714044552990961
+          ],
+          "finite_replicates": 200
+        },
+        "stratiform": {
+          "estimate": 5.5768338609064605,
+          "ci95": [
+            4.805730033365286,
+            6.454437125569674
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_convective": {
+          "estimate": 2.23116888722008,
+          "ci95": [
+            0.7302564239742395,
+            3.3762825430949315
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_stratiform": {
+          "estimate": 4.035291461947343,
+          "ci95": [
+            3.318775810901157,
+            4.699850389417236
+          ],
+          "finite_replicates": 200
+        },
+        "q2_observed": {
+          "estimate": 9.884228016286123,
+          "ci95": [
+            9.266079573968188,
+            11.871446565908709
+          ],
+          "finite_replicates": 200
+        },
+        "q2_fixed": {
+          "estimate": 6.789128792889687,
+          "ci95": [
+            5.967978351970374,
+            7.466634554418241
+          ],
+          "finite_replicates": 200
+        },
+        "q2_difference": {
+          "estimate": 3.095099223396436,
+          "ci95": [
+            2.5889719230684616,
+            5.2547288350321875
+          ],
+          "finite_replicates": 200
+        },
+        "q2_type_mean": {
+          "estimate": 6.535058278695038,
+          "ci95": [
+            5.645852526799542,
+            7.350963981353339
+          ],
+          "finite_replicates": 200
+        },
+        "q2_denominator": {
+          "estimate": 3.349169737591085,
+          "ci95": [
+            2.5562283381162128,
+            5.365940453141332
+          ],
+          "finite_replicates": 200
+        },
+        "q2_share": {
+          "estimate": 0.9241392541730682,
+          "ci95": [
+            0.7539560056260675,
+            1.1992131144241434
+          ],
+          "finite_replicates": 200
+        },
+        "ratio_diagnostics": {
+          "denominator_ci_includes_zero": false,
+          "denominator_nonpositive_fraction": 0.0,
+          "note": "Percentile ratio interval is descriptive and unreliable if its denominator crosses zero; never clipped to [0,1]."
+        }
+      },
+      "elapsed_seconds": 39.70052999998734,
+      "baseline_reproduces_original_point_estimates": true
+    },
+    "ES51|omit_2024": {
+      "region": "ES51",
+      "scenario": "omit_2024",
+      "seed": 2026102001,
+      "replicates": 200,
+      "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+      "calibration_factor": 1.01676313898658,
+      "first_interval": "2025-01-01 09:30:00",
+      "last_interval": "2026-10-15 03:30:00",
+      "wet_intervals": 173564,
+      "wet_days": 543,
+      "stations": 170,
+      "classes": {
+        "stratiform": 131840,
+        "convective": 21468,
+        "ambiguous": 20256
+      },
+      "intervals_by_month": {
+        "2025-01": 3344,
+        "2025-02": 6221,
+        "2025-03": 27997,
+        "2025-04": 7635,
+        "2025-05": 8301,
+        "2025-06": 1803,
+        "2025-07": 5135,
+        "2025-08": 4218,
+        "2025-09": 5308,
+        "2025-10": 5864,
+        "2025-11": 5860,
+        "2025-12": 18919,
+        "2026-01": 23497,
+        "2026-02": 9480,
+        "2026-03": 12055,
+        "2026-04": 5847,
+        "2026-05": 7158,
+        "2026-06": 2009,
+        "2026-07": 471,
+        "2026-08": 2907,
+        "2026-09": 3089,
+        "2026-10": 6446
+      },
+      "dewpoint_p01_p99": [
+        -9.477334581797303,
+        20.966666666666665
+      ],
+      "metrics": {
+        "pooled": {
+          "estimate": 9.688288876026308,
+          "ci95": [
+            8.784866877895038,
+            10.54661644583755
+          ],
+          "finite_replicates": 200
+        },
+        "convective": {
+          "estimate": 7.269149654354878,
+          "ci95": [
+            5.7205120498913455,
+            9.17379885468243
+          ],
+          "finite_replicates": 200
+        },
+        "stratiform": {
+          "estimate": 5.470578765700007,
+          "ci95": [
+            4.197834983427071,
+            6.430703862051038
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_convective": {
+          "estimate": 2.419139221671429,
+          "ci95": [
+            0.5523951818129456,
+            3.8665979124064913
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_stratiform": {
+          "estimate": 4.2177101103263,
+          "ci95": [
+            3.1550310347912824,
+            5.27508103895031
+          ],
+          "finite_replicates": 200
+        },
+        "q2_observed": {
+          "estimate": 9.802293162571907,
+          "ci95": [
+            9.072521296549173,
+            11.92707366839274
+          ],
+          "finite_replicates": 200
+        },
+        "q2_fixed": {
+          "estimate": 6.941585592779331,
+          "ci95": [
+            5.737532593009624,
+            7.714466251824994
+          ],
+          "finite_replicates": 200
+        },
+        "q2_difference": {
+          "estimate": 2.8607075697925755,
+          "ci95": [
+            2.3614591131855485,
+            5.313585266288355
+          ],
+          "finite_replicates": 200
+        },
+        "q2_type_mean": {
+          "estimate": 6.597754303245173,
+          "ci95": [
+            5.2298677664850075,
+            7.330187895232086
+          ],
+          "finite_replicates": 200
+        },
+        "q2_denominator": {
+          "estimate": 3.2045388593267337,
+          "ci95": [
+            2.544128626638634,
+            5.433095943535727
+          ],
+          "finite_replicates": 200
+        },
+        "q2_share": {
+          "estimate": 0.8927049086849281,
+          "ci95": [
+            0.6557665108136036,
+            1.208847472168166
+          ],
+          "finite_replicates": 200
+        },
+        "ratio_diagnostics": {
+          "denominator_ci_includes_zero": false,
+          "denominator_nonpositive_fraction": 0.0,
+          "note": "Percentile ratio interval is descriptive and unreliable if its denominator crosses zero; never clipped to [0,1]."
+        }
+      },
+      "elapsed_seconds": 31.932982600003015
+    },
+    "ES51|omit_2025": {
+      "region": "ES51",
+      "scenario": "omit_2025",
+      "seed": 2026102002,
+      "replicates": 200,
+      "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+      "calibration_factor": 1.01676313898658,
+      "first_interval": "2024-07-05 04:30:00",
+      "last_interval": "2026-10-15 03:30:00",
+      "wet_intervals": 117864,
+      "wet_days": 380,
+      "stations": 172,
+      "classes": {
+        "stratiform": 88477,
+        "ambiguous": 15649,
+        "convective": 13738
+      },
+      "intervals_by_month": {
+        "2024-07": 1578,
+        "2024-08": 3290,
+        "2024-09": 10809,
+        "2024-10": 15924,
+        "2024-11": 7679,
+        "2024-12": 5625,
+        "2026-01": 23497,
+        "2026-02": 9480,
+        "2026-03": 12055,
+        "2026-04": 5847,
+        "2026-05": 7158,
+        "2026-06": 2009,
+        "2026-07": 471,
+        "2026-08": 2907,
+        "2026-09": 3089,
+        "2026-10": 6446
+      },
+      "dewpoint_p01_p99": [
+        -10.009697592348882,
+        20.898623231377115
+      ],
+      "metrics": {
+        "pooled": {
+          "estimate": 9.544538051615659,
+          "ci95": [
+            8.529450854280276,
+            10.316664709858156
+          ],
+          "finite_replicates": 200
+        },
+        "convective": {
+          "estimate": 6.724103000769288,
+          "ci95": [
+            4.702719964062534,
+            8.503420508745137
+          ],
+          "finite_replicates": 200
+        },
+        "stratiform": {
+          "estimate": 5.5146119854286635,
+          "ci95": [
+            4.574763495290873,
+            6.633527519715736
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_convective": {
+          "estimate": 2.8204350508463705,
+          "ci95": [
+            0.8869962572370962,
+            4.697660081559971
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_stratiform": {
+          "estimate": 4.029926066186995,
+          "ci95": [
+            3.0300051869462736,
+            4.648080271364829
+          ],
+          "finite_replicates": 200
+        },
+        "q2_observed": {
+          "estimate": 9.769585172066408,
+          "ci95": [
+            8.807486466300531,
+            12.178733133988581
+          ],
+          "finite_replicates": 200
+        },
+        "q2_fixed": {
+          "estimate": 6.6890843707322345,
+          "ci95": [
+            5.837844009753143,
+            7.717990131653404
+          ],
+          "finite_replicates": 200
+        },
+        "q2_difference": {
+          "estimate": 3.080500801334174,
+          "ci95": [
+            2.0096725893915823,
+            5.348071477424029
+          ],
+          "finite_replicates": 200
+        },
+        "q2_type_mean": {
+          "estimate": 5.976162744856184,
+          "ci95": [
+            4.77311553287979,
+            7.023911121153245
+          ],
+          "finite_replicates": 200
+        },
+        "q2_denominator": {
+          "estimate": 3.793422427210224,
+          "ci95": [
+            2.5931127767533377,
+            6.082059631564253
+          ],
+          "finite_replicates": 200
+        },
+        "q2_share": {
+          "estimate": 0.8120637393920955,
+          "ci95": [
+            0.5759643145354997,
+            1.072237451511613
+          ],
+          "finite_replicates": 200
+        },
+        "ratio_diagnostics": {
+          "denominator_ci_includes_zero": false,
+          "denominator_nonpositive_fraction": 0.0,
+          "note": "Percentile ratio interval is descriptive and unreliable if its denominator crosses zero; never clipped to [0,1]."
+        }
+      },
+      "elapsed_seconds": 22.852199000000837
+    },
+    "ES51|omit_2026": {
+      "region": "ES51",
+      "scenario": "omit_2026",
+      "seed": 2026102003,
+      "replicates": 200,
+      "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+      "calibration_factor": 1.01676313898658,
+      "first_interval": "2024-07-05 04:30:00",
+      "last_interval": "2025-12-31 11:30:00",
+      "wet_intervals": 145510,
+      "wet_days": 493,
+      "stations": 172,
+      "classes": {
+        "stratiform": 103601,
+        "ambiguous": 21089,
+        "convective": 20820
+      },
+      "intervals_by_month": {
+        "2024-07": 1578,
+        "2024-08": 3290,
+        "2024-09": 10809,
+        "2024-10": 15924,
+        "2024-11": 7679,
+        "2024-12": 5625,
+        "2025-01": 3344,
+        "2025-02": 6221,
+        "2025-03": 27997,
+        "2025-04": 7635,
+        "2025-05": 8301,
+        "2025-06": 1803,
+        "2025-07": 5135,
+        "2025-08": 4218,
+        "2025-09": 5308,
+        "2025-10": 5864,
+        "2025-11": 5860,
+        "2025-12": 18919
+      },
+      "dewpoint_p01_p99": [
+        -9.191304126052948,
+        20.973172841984827
+      ],
+      "metrics": {
+        "pooled": {
+          "estimate": 9.484588029777186,
+          "ci95": [
+            8.664059750126475,
+            10.325376741853022
+          ],
+          "finite_replicates": 200
+        },
+        "convective": {
+          "estimate": 6.37684313312139,
+          "ci95": [
+            4.28674406852549,
+            8.48361286845508
+          ],
+          "finite_replicates": 200
+        },
+        "stratiform": {
+          "estimate": 5.51319718332659,
+          "ci95": [
+            4.873370168520471,
+            6.403283522930719
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_convective": {
+          "estimate": 3.1077448966557952,
+          "ci95": [
+            1.0566848772374584,
+            4.973610494873841
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_stratiform": {
+          "estimate": 3.9713908464505954,
+          "ci95": [
+            3.05922611319756,
+            4.892660083609264
+          ],
+          "finite_replicates": 200
+        },
+        "q2_observed": {
+          "estimate": 11.008564114108289,
+          "ci95": [
+            9.447322367617693,
+            11.999779057433763
+          ],
+          "finite_replicates": 200
+        },
+        "q2_fixed": {
+          "estimate": 6.321122767315912,
+          "ci95": [
+            5.460676137925593,
+            7.467372981844628
+          ],
+          "finite_replicates": 200
+        },
+        "q2_difference": {
+          "estimate": 4.687441346792377,
+          "ci95": [
+            2.7301687764875453,
+            5.567709140478206
+          ],
+          "finite_replicates": 200
+        },
+        "q2_type_mean": {
+          "estimate": 5.927394012887122,
+          "ci95": [
+            5.03937802041028,
+            7.032673311734676
+          ],
+          "finite_replicates": 200
+        },
+        "q2_denominator": {
+          "estimate": 5.081170101221167,
+          "ci95": [
+            3.3497604104034155,
+            6.167571910750564
+          ],
+          "finite_replicates": 200
+        },
+        "q2_share": {
+          "estimate": 0.9225121878257599,
+          "ci95": [
+            0.6538048584814292,
+            1.1570333034971838
+          ],
+          "finite_replicates": 200
+        },
+        "ratio_diagnostics": {
+          "denominator_ci_includes_zero": false,
+          "denominator_nonpositive_fraction": 0.0,
+          "note": "Percentile ratio interval is descriptive and unreliable if its denominator crosses zero; never clipped to [0,1]."
+        }
+      },
+      "elapsed_seconds": 27.61066180000489
+    },
+    "ES51|omit_flood_2024": {
+      "region": "ES51",
+      "scenario": "omit_flood_2024",
+      "seed": 2026102004,
+      "replicates": 200,
+      "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+      "calibration_factor": 1.01676313898658,
+      "first_interval": "2024-07-05 04:30:00",
+      "last_interval": "2026-10-15 03:30:00",
+      "wet_intervals": 214900,
+      "wet_days": 703,
+      "stations": 172,
+      "classes": {
+        "stratiform": 159845,
+        "ambiguous": 27698,
+        "convective": 27357
+      },
+      "intervals_by_month": {
+        "2024-07": 1578,
+        "2024-08": 3290,
+        "2024-09": 10809,
+        "2024-10": 12763,
+        "2024-11": 7271,
+        "2024-12": 5625,
+        "2025-01": 3344,
+        "2025-02": 6221,
+        "2025-03": 27997,
+        "2025-04": 7635,
+        "2025-05": 8301,
+        "2025-06": 1803,
+        "2025-07": 5135,
+        "2025-08": 4218,
+        "2025-09": 5308,
+        "2025-10": 5864,
+        "2025-11": 5860,
+        "2025-12": 18919,
+        "2026-01": 23497,
+        "2026-02": 9480,
+        "2026-03": 12055,
+        "2026-04": 5847,
+        "2026-05": 7158,
+        "2026-06": 2009,
+        "2026-07": 471,
+        "2026-08": 2907,
+        "2026-09": 3089,
+        "2026-10": 6446
+      },
+      "dewpoint_p01_p99": [
+        -9.632242010209593,
+        20.967438090970344
+      ],
+      "metrics": {
+        "pooled": {
+          "estimate": 9.644785703496561,
+          "ci95": [
+            8.639908640101602,
+            10.368096076960747
+          ],
+          "finite_replicates": 200
+        },
+        "convective": {
+          "estimate": 7.578677560133262,
+          "ci95": [
+            6.2286289184470505,
+            9.039497074375031
+          ],
+          "finite_replicates": 200
+        },
+        "stratiform": {
+          "estimate": 5.599202188453822,
+          "ci95": [
+            4.705180586922249,
+            6.45145931302986
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_convective": {
+          "estimate": 2.066108143363299,
+          "ci95": [
+            0.3741455431865339,
+            3.810916152798834
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_stratiform": {
+          "estimate": 4.045583515042739,
+          "ci95": [
+            3.3381519619779283,
+            4.554522044076218
+          ],
+          "finite_replicates": 200
+        },
+        "q2_observed": {
+          "estimate": 9.872880971020859,
+          "ci95": [
+            9.005228497056398,
+            11.940162492032313
+          ],
+          "finite_replicates": 200
+        },
+        "q2_fixed": {
+          "estimate": 6.792869046009464,
+          "ci95": [
+            5.994487291405013,
+            7.595068143491065
+          ],
+          "finite_replicates": 200
+        },
+        "q2_difference": {
+          "estimate": 3.0800119250113944,
+          "ci95": [
+            2.492855158875744,
+            5.267842135514309
+          ],
+          "finite_replicates": 200
+        },
+        "q2_type_mean": {
+          "estimate": 6.565630170307346,
+          "ci95": [
+            5.705582505351469,
+            7.349155452134553
+          ],
+          "finite_replicates": 200
+        },
+        "q2_denominator": {
+          "estimate": 3.307250800713513,
+          "ci95": [
+            2.3836270244695967,
+            5.3466137680859385
+          ],
+          "finite_replicates": 200
+        },
+        "q2_share": {
+          "estimate": 0.9312907035495785,
+          "ci95": [
+            0.7456591771177602,
+            1.240412731312034
+          ],
+          "finite_replicates": 200
+        },
+        "ratio_diagnostics": {
+          "denominator_ci_includes_zero": false,
+          "denominator_nonpositive_fraction": 0.0,
+          "note": "Percentile ratio interval is descriptive and unreliable if its denominator crosses zero; never clipped to [0,1]."
+        }
+      },
+      "elapsed_seconds": 31.121020799997495
+    },
+    "ES51|operational": {
+      "region": "ES51",
+      "scenario": "operational",
+      "seed": 2026102005,
+      "replicates": 200,
+      "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+      "calibration_factor": 1.01676313898658,
+      "first_interval": "2025-04-01 14:30:00",
+      "last_interval": "2026-10-15 03:30:00",
+      "wet_intervals": 136002,
+      "wet_days": 459,
+      "stations": 170,
+      "classes": {
+        "stratiform": 96721,
+        "convective": 20870,
+        "ambiguous": 18411
+      },
+      "intervals_by_month": {
+        "2025-04": 7635,
+        "2025-05": 8301,
+        "2025-06": 1803,
+        "2025-07": 5135,
+        "2025-08": 4218,
+        "2025-09": 5308,
+        "2025-10": 5864,
+        "2025-11": 5860,
+        "2025-12": 18919,
+        "2026-01": 23497,
+        "2026-02": 9480,
+        "2026-03": 12055,
+        "2026-04": 5847,
+        "2026-05": 7158,
+        "2026-06": 2009,
+        "2026-07": 471,
+        "2026-08": 2907,
+        "2026-09": 3089,
+        "2026-10": 6446
+      },
+      "dewpoint_p01_p99": [
+        -9.781059477077564,
+        21.301960414009127
+      ],
+      "metrics": {
+        "pooled": {
+          "estimate": 9.99861321063824,
+          "ci95": [
+            9.10057395961571,
+            10.839468965438106
+          ],
+          "finite_replicates": 200
+        },
+        "convective": {
+          "estimate": 6.932916477875306,
+          "ci95": [
+            5.122824741790523,
+            8.868074334225923
+          ],
+          "finite_replicates": 200
+        },
+        "stratiform": {
+          "estimate": 5.726298860092238,
+          "ci95": [
+            4.190147451943208,
+            6.831543266295563
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_convective": {
+          "estimate": 3.065696732762934,
+          "ci95": [
+            1.1283448061946852,
+            5.018165900755401
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_stratiform": {
+          "estimate": 4.272314350546002,
+          "ci95": [
+            3.3583457337101814,
+            5.560781483180154
+          ],
+          "finite_replicates": 200
+        },
+        "q2_observed": {
+          "estimate": 10.392933056357023,
+          "ci95": [
+            9.456077659256438,
+            12.428776275003216
+          ],
+          "finite_replicates": 200
+        },
+        "q2_fixed": {
+          "estimate": 7.469225010918978,
+          "ci95": [
+            6.45716441438789,
+            8.18707428467741
+          ],
+          "finite_replicates": 200
+        },
+        "q2_difference": {
+          "estimate": 2.923708045438045,
+          "ci95": [
+            2.1076169421131703,
+            5.180320589844248
+          ],
+          "finite_replicates": 200
+        },
+        "q2_type_mean": {
+          "estimate": 6.415697404478937,
+          "ci95": [
+            5.098380190451089,
+            7.339523024247792
+          ],
+          "finite_replicates": 200
+        },
+        "q2_denominator": {
+          "estimate": 3.977235651878086,
+          "ci95": [
+            3.015549884348246,
+            6.3242674929421705
+          ],
+          "finite_replicates": 200
+        },
+        "q2_share": {
+          "estimate": 0.7351105897025347,
+          "ci95": [
+            0.5308207450119135,
+            0.9833527221090252
+          ],
+          "finite_replicates": 200
+        },
+        "ratio_diagnostics": {
+          "denominator_ci_includes_zero": false,
+          "denominator_nonpositive_fraction": 0.0,
+          "note": "Percentile ratio interval is descriptive and unreliable if its denominator crosses zero; never clipped to [0,1]."
+        }
+      },
+      "elapsed_seconds": 18.233814899998833
+    },
+    "ES52|common_calendar": {
+      "region": "ES52",
+      "scenario": "common_calendar",
+      "seed": 2026102106,
+      "replicates": 200,
+      "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+      "calibration_factor": 1.0,
+      "first_interval": "2024-07-05 06:00:00",
+      "last_interval": "2026-10-15 22:30:00",
+      "wet_intervals": 98531,
+      "wet_days": 275,
+      "stations": 428,
+      "classes": {
+        "stratiform": 52466,
+        "convective": 23711,
+        "ambiguous": 22354
+      },
+      "intervals_by_month": {
+        "2024-07": 2416,
+        "2024-08": 3570,
+        "2024-09": 16728,
+        "2024-10": 4484,
+        "2025-07": 9955,
+        "2025-08": 3143,
+        "2025-09": 13242,
+        "2025-10": 25034,
+        "2026-07": 782,
+        "2026-08": 3875,
+        "2026-09": 7208,
+        "2026-10": 8094
+      },
+      "dewpoint_p01_p99": [
+        9.429812442691047,
+        24.158933969727165
+      ],
+      "metrics": {
+        "pooled": {
+          "estimate": 9.70519283200504,
+          "ci95": [
+            6.926729135008774,
+            12.50010613090105
+          ],
+          "finite_replicates": 200
+        },
+        "convective": {
+          "estimate": 6.262918089018132,
+          "ci95": [
+            1.7225656473998638,
+            10.062648101891991
+          ],
+          "finite_replicates": 200
+        },
+        "stratiform": {
+          "estimate": 0.3731126615538871,
+          "ci95": [
+            -5.757550443623227,
+            7.441618605235863
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_convective": {
+          "estimate": 3.442274742986907,
+          "ci95": [
+            1.0174479459927839,
+            6.022407417504125
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_stratiform": {
+          "estimate": 9.332080170451153,
+          "ci95": [
+            3.0237557118711615,
+            14.73783453774363
+          ],
+          "finite_replicates": 200
+        },
+        "q2_observed": {
+          "estimate": 10.703784906953405,
+          "ci95": [
+            7.570429704662988,
+            13.918282300493093
+          ],
+          "finite_replicates": 200
+        },
+        "q2_fixed": {
+          "estimate": 5.430923119255415,
+          "ci95": [
+            2.026191112344196,
+            8.332823400204509
+          ],
+          "finite_replicates": 200
+        },
+        "q2_difference": {
+          "estimate": 5.27286178769799,
+          "ci95": [
+            3.467697294182119,
+            6.935704659950487
+          ],
+          "finite_replicates": 200
+        },
+        "q2_type_mean": {
+          "estimate": 3.1266094858147353,
+          "ci95": [
+            -0.8957879068793686,
+            7.364609090471478
+          ],
+          "finite_replicates": 200
+        },
+        "q2_denominator": {
+          "estimate": 7.57717542113867,
+          "ci95": [
+            4.0060437995647415,
+            9.99822870842108
+          ],
+          "finite_replicates": 200
+        },
+        "q2_share": {
+          "estimate": 0.6958875167371542,
+          "ci95": [
+            0.516838678791408,
+            1.0831741728108304
+          ],
+          "finite_replicates": 200
+        },
+        "ratio_diagnostics": {
+          "denominator_ci_includes_zero": false,
+          "denominator_nonpositive_fraction": 0.0,
+          "note": "Percentile ratio interval is descriptive and unreliable if its denominator crosses zero; never clipped to [0,1]."
+        }
+      },
+      "elapsed_seconds": 21.91887379999389
+    },
+    "ES52|full": {
+      "region": "ES52",
+      "scenario": "full",
+      "seed": 2026102100,
+      "replicates": 200,
+      "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+      "calibration_factor": 1.0,
+      "first_interval": "2024-07-05 06:00:00",
+      "last_interval": "2026-10-15 22:30:00",
+      "wet_intervals": 435052,
+      "wet_days": 768,
+      "stations": 428,
+      "classes": {
+        "stratiform": 335301,
+        "ambiguous": 55532,
+        "convective": 44219
+      },
+      "intervals_by_month": {
+        "2024-07": 2416,
+        "2024-08": 3570,
+        "2024-09": 16728,
+        "2024-10": 37473,
+        "2024-11": 21236,
+        "2024-12": 7875,
+        "2025-01": 15312,
+        "2025-02": 7188,
+        "2025-03": 68779,
+        "2025-04": 11265,
+        "2025-05": 10667,
+        "2025-06": 2118,
+        "2025-07": 10187,
+        "2025-08": 3143,
+        "2025-09": 13242,
+        "2025-10": 30520,
+        "2025-11": 5589,
+        "2025-12": 44317,
+        "2026-01": 32367,
+        "2026-02": 8088,
+        "2026-03": 36765,
+        "2026-04": 8022,
+        "2026-05": 15346,
+        "2026-06": 2878,
+        "2026-07": 784,
+        "2026-08": 3875,
+        "2026-09": 7208,
+        "2026-10": 8094
+      },
+      "dewpoint_p01_p99": [
+        0.1594285562850896,
+        22.372194124143622
+      ],
+      "metrics": {
+        "pooled": {
+          "estimate": 10.526533806782945,
+          "ci95": [
+            9.223666966587636,
+            12.848310872773334
+          ],
+          "finite_replicates": 200
+        },
+        "convective": {
+          "estimate": 4.231119488590873,
+          "ci95": [
+            1.3681530650962168,
+            8.365350694162702
+          ],
+          "finite_replicates": 200
+        },
+        "stratiform": {
+          "estimate": 7.03141534304097,
+          "ci95": [
+            4.384238351123095,
+            9.377768381823481
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_convective": {
+          "estimate": 6.295414318192072,
+          "ci95": [
+            2.9012171798090227,
+            8.989719534655052
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_stratiform": {
+          "estimate": 3.495118463741975,
+          "ci95": [
+            1.6914315729571299,
+            5.899146636045393
+          ],
+          "finite_replicates": 200
+        },
+        "q2_observed": {
+          "estimate": 11.68804500959002,
+          "ci95": [
+            10.167489806217269,
+            13.949626293040964
+          ],
+          "finite_replicates": 200
+        },
+        "q2_fixed": {
+          "estimate": 5.786328623470682,
+          "ci95": [
+            4.0234384081513355,
+            8.137919589116844
+          ],
+          "finite_replicates": 200
+        },
+        "q2_difference": {
+          "estimate": 5.901716386119338,
+          "ci95": [
+            4.109171597455881,
+            7.918021823658154
+          ],
+          "finite_replicates": 200
+        },
+        "q2_type_mean": {
+          "estimate": 5.737156127203569,
+          "ci95": [
+            3.721974967691774,
+            7.912837649976691
+          ],
+          "finite_replicates": 200
+        },
+        "q2_denominator": {
+          "estimate": 5.950888882386451,
+          "ci95": [
+            4.277151760010544,
+            8.073941139548628
+          ],
+          "finite_replicates": 200
+        },
+        "q2_share": {
+          "estimate": 0.9917369493467346,
+          "ci95": [
+            0.751055897171789,
+            1.215624190458964
+          ],
+          "finite_replicates": 200
+        },
+        "ratio_diagnostics": {
+          "denominator_ci_includes_zero": false,
+          "denominator_nonpositive_fraction": 0.0,
+          "note": "Percentile ratio interval is descriptive and unreliable if its denominator crosses zero; never clipped to [0,1]."
+        }
+      },
+      "elapsed_seconds": 80.18379030001233,
+      "baseline_reproduces_original_point_estimates": true
+    },
+    "ES52|omit_2024": {
+      "region": "ES52",
+      "scenario": "omit_2024",
+      "seed": 2026102101,
+      "replicates": 200,
+      "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+      "calibration_factor": 1.0,
+      "first_interval": "2025-01-01 00:00:00",
+      "last_interval": "2026-10-15 22:30:00",
+      "wet_intervals": 345754,
+      "wet_days": 595,
+      "stations": 415,
+      "classes": {
+        "stratiform": 278794,
+        "ambiguous": 36729,
+        "convective": 30231
+      },
+      "intervals_by_month": {
+        "2025-01": 15312,
+        "2025-02": 7188,
+        "2025-03": 68779,
+        "2025-04": 11265,
+        "2025-05": 10667,
+        "2025-06": 2118,
+        "2025-07": 10187,
+        "2025-08": 3143,
+        "2025-09": 13242,
+        "2025-10": 30520,
+        "2025-11": 5589,
+        "2025-12": 44317,
+        "2026-01": 32367,
+        "2026-02": 8088,
+        "2026-03": 36765,
+        "2026-04": 8022,
+        "2026-05": 15346,
+        "2026-06": 2878,
+        "2026-07": 784,
+        "2026-08": 3875,
+        "2026-09": 7208,
+        "2026-10": 8094
+      },
+      "dewpoint_p01_p99": [
+        0.021463858716043827,
+        22.313143306169952
+      ],
+      "metrics": {
+        "pooled": {
+          "estimate": 10.108988507911398,
+          "ci95": [
+            8.45696435813766,
+            12.35442122364478
+          ],
+          "finite_replicates": 200
+        },
+        "convective": {
+          "estimate": 3.1182185120643524,
+          "ci95": [
+            1.2186549441310062,
+            7.577350012444823
+          ],
+          "finite_replicates": 200
+        },
+        "stratiform": {
+          "estimate": 7.132145506808096,
+          "ci95": [
+            3.6719678490413523,
+            10.12317677339805
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_convective": {
+          "estimate": 6.990769995847046,
+          "ci95": [
+            2.9838481406939534,
+            9.031329036955269
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_stratiform": {
+          "estimate": 2.976843001103302,
+          "ci95": [
+            0.3349654466901466,
+            5.87727060738258
+          ],
+          "finite_replicates": 200
+        },
+        "q2_observed": {
+          "estimate": 11.0132629462536,
+          "ci95": [
+            9.290475825737738,
+            13.299301405801971
+          ],
+          "finite_replicates": 200
+        },
+        "q2_fixed": {
+          "estimate": 5.878368620402297,
+          "ci95": [
+            4.203378951193913,
+            8.683661214041546
+          ],
+          "finite_replicates": 200
+        },
+        "q2_difference": {
+          "estimate": 5.1348943258513025,
+          "ci95": [
+            3.1429688364328086,
+            6.963192614467448
+          ],
+          "finite_replicates": 200
+        },
+        "q2_type_mean": {
+          "estimate": 5.316845319859908,
+          "ci95": [
+            3.345074462848318,
+            8.052040614361538
+          ],
+          "finite_replicates": 200
+        },
+        "q2_denominator": {
+          "estimate": 5.696417626393691,
+          "ci95": [
+            3.9422994722033216,
+            7.573099151255932
+          ],
+          "finite_replicates": 200
+        },
+        "q2_share": {
+          "estimate": 0.9014251873070831,
+          "ci95": [
+            0.6646430930527374,
+            1.1368349638931967
+          ],
+          "finite_replicates": 200
+        },
+        "ratio_diagnostics": {
+          "denominator_ci_includes_zero": false,
+          "denominator_nonpositive_fraction": 0.0,
+          "note": "Percentile ratio interval is descriptive and unreliable if its denominator crosses zero; never clipped to [0,1]."
+        }
+      },
+      "elapsed_seconds": 65.4191642000078
+    },
+    "ES52|omit_2025": {
+      "region": "ES52",
+      "scenario": "omit_2025",
+      "seed": 2026102102,
+      "replicates": 200,
+      "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+      "calibration_factor": 1.0,
+      "first_interval": "2024-07-05 06:00:00",
+      "last_interval": "2026-10-15 22:30:00",
+      "wet_intervals": 212725,
+      "wet_days": 425,
+      "stations": 418,
+      "classes": {
+        "stratiform": 158515,
+        "ambiguous": 29469,
+        "convective": 24741
+      },
+      "intervals_by_month": {
+        "2024-07": 2416,
+        "2024-08": 3570,
+        "2024-09": 16728,
+        "2024-10": 37473,
+        "2024-11": 21236,
+        "2024-12": 7875,
+        "2026-01": 32367,
+        "2026-02": 8088,
+        "2026-03": 36765,
+        "2026-04": 8022,
+        "2026-05": 15346,
+        "2026-06": 2878,
+        "2026-07": 784,
+        "2026-08": 3875,
+        "2026-09": 7208,
+        "2026-10": 8094
+      },
+      "dewpoint_p01_p99": [
+        -0.04126593685564436,
+        22.524784688472735
+      ],
+      "metrics": {
+        "pooled": {
+          "estimate": 12.378521107569917,
+          "ci95": [
+            10.950315322939888,
+            13.951790264873956
+          ],
+          "finite_replicates": 200
+        },
+        "convective": {
+          "estimate": 4.396853609615037,
+          "ci95": [
+            0.4077980872657947,
+            7.251506969401355
+          ],
+          "finite_replicates": 200
+        },
+        "stratiform": {
+          "estimate": 6.55836726076322,
+          "ci95": [
+            4.746891151843292,
+            8.699456119378803
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_convective": {
+          "estimate": 7.98166749795488,
+          "ci95": [
+            4.593352855890457,
+            11.895635274487928
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_stratiform": {
+          "estimate": 5.820153846806696,
+          "ci95": [
+            4.116415498351111,
+            7.650623989100307
+          ],
+          "finite_replicates": 200
+        },
+        "q2_observed": {
+          "estimate": 13.68239545001877,
+          "ci95": [
+            11.849012840189125,
+            15.632146114821055
+          ],
+          "finite_replicates": 200
+        },
+        "q2_fixed": {
+          "estimate": 5.3990358724888665,
+          "ci95": [
+            3.897764837716584,
+            8.537713315070842
+          ],
+          "finite_replicates": 200
+        },
+        "q2_difference": {
+          "estimate": 8.283359577529904,
+          "ci95": [
+            5.13942585105605,
+            10.665437948368396
+          ],
+          "finite_replicates": 200
+        },
+        "q2_type_mean": {
+          "estimate": 6.096557073542829,
+          "ci95": [
+            3.5169222908279143,
+            7.913266164560388
+          ],
+          "finite_replicates": 200
+        },
+        "q2_denominator": {
+          "estimate": 7.585838376475941,
+          "ci95": [
+            5.544838809397415,
+            10.277375319346838
+          ],
+          "finite_replicates": 200
+        },
+        "q2_share": {
+          "estimate": 1.0919504432386815,
+          "ci95": [
+            0.6861252611473249,
+            1.3051854193932524
+          ],
+          "finite_replicates": 200
+        },
+        "ratio_diagnostics": {
+          "denominator_ci_includes_zero": false,
+          "denominator_nonpositive_fraction": 0.0,
+          "note": "Percentile ratio interval is descriptive and unreliable if its denominator crosses zero; never clipped to [0,1]."
+        }
+      },
+      "elapsed_seconds": 41.49735610000789
+    },
+    "ES52|omit_2026": {
+      "region": "ES52",
+      "scenario": "omit_2026",
+      "seed": 2026102103,
+      "replicates": 200,
+      "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+      "calibration_factor": 1.0,
+      "first_interval": "2024-07-05 06:00:00",
+      "last_interval": "2025-12-31 23:00:00",
+      "wet_intervals": 311625,
+      "wet_days": 516,
+      "stations": 420,
+      "classes": {
+        "stratiform": 233293,
+        "ambiguous": 44866,
+        "convective": 33466
+      },
+      "intervals_by_month": {
+        "2024-07": 2416,
+        "2024-08": 3570,
+        "2024-09": 16728,
+        "2024-10": 37473,
+        "2024-11": 21236,
+        "2024-12": 7875,
+        "2025-01": 15312,
+        "2025-02": 7188,
+        "2025-03": 68779,
+        "2025-04": 11265,
+        "2025-05": 10667,
+        "2025-06": 2118,
+        "2025-07": 10187,
+        "2025-08": 3143,
+        "2025-09": 13242,
+        "2025-10": 30520,
+        "2025-11": 5589,
+        "2025-12": 44317
+      },
+      "dewpoint_p01_p99": [
+        0.4196048497122414,
+        22.311977618229765
+      ],
+      "metrics": {
+        "pooled": {
+          "estimate": 9.878271877232114,
+          "ci95": [
+            8.180342733360982,
+            12.310913766490996
+          ],
+          "finite_replicates": 200
+        },
+        "convective": {
+          "estimate": 4.298403665049344,
+          "ci95": [
+            1.5241391263308595,
+            8.207182055517215
+          ],
+          "finite_replicates": 200
+        },
+        "stratiform": {
+          "estimate": 7.112303440547052,
+          "ci95": [
+            4.1371733344773745,
+            10.07404291827723
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_convective": {
+          "estimate": 5.57986821218277,
+          "ci95": [
+            2.7745577472229344,
+            8.215655151622878
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_stratiform": {
+          "estimate": 2.7659684366850623,
+          "ci95": [
+            0.5886022636488066,
+            5.87840920379222
+          ],
+          "finite_replicates": 200
+        },
+        "q2_observed": {
+          "estimate": 11.155084648878733,
+          "ci95": [
+            9.250484620583835,
+            13.629564357308398
+          ],
+          "finite_replicates": 200
+        },
+        "q2_fixed": {
+          "estimate": 5.655980885917522,
+          "ci95": [
+            4.249831584952545,
+            8.258313224840423
+          ],
+          "finite_replicates": 200
+        },
+        "q2_difference": {
+          "estimate": 5.4991037629612105,
+          "ci95": [
+            3.2612194752759223,
+            7.36579514619691
+          ],
+          "finite_replicates": 200
+        },
+        "q2_type_mean": {
+          "estimate": 5.290519134416516,
+          "ci95": [
+            3.5488090230624123,
+            8.361647580740561
+          ],
+          "finite_replicates": 200
+        },
+        "q2_denominator": {
+          "estimate": 5.864565514462217,
+          "ci95": [
+            3.748359442556441,
+            7.6080748396426445
+          ],
+          "finite_replicates": 200
+        },
+        "q2_share": {
+          "estimate": 0.9376830643975644,
+          "ci95": [
+            0.7053769846565294,
+            1.2329666712908534
+          ],
+          "finite_replicates": 200
+        },
+        "ratio_diagnostics": {
+          "denominator_ci_includes_zero": false,
+          "denominator_nonpositive_fraction": 0.0,
+          "note": "Percentile ratio interval is descriptive and unreliable if its denominator crosses zero; never clipped to [0,1]."
+        }
+      },
+      "elapsed_seconds": 57.7966793999949
+    },
+    "ES52|omit_flood_2024": {
+      "region": "ES52",
+      "scenario": "omit_flood_2024",
+      "seed": 2026102104,
+      "replicates": 200,
+      "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+      "calibration_factor": 1.0,
+      "first_interval": "2024-07-05 06:00:00",
+      "last_interval": "2026-10-15 22:30:00",
+      "wet_intervals": 420941,
+      "wet_days": 763,
+      "stations": 428,
+      "classes": {
+        "stratiform": 329156,
+        "ambiguous": 51598,
+        "convective": 40187
+      },
+      "intervals_by_month": {
+        "2024-07": 2416,
+        "2024-08": 3570,
+        "2024-09": 16728,
+        "2024-10": 25233,
+        "2024-11": 19365,
+        "2024-12": 7875,
+        "2025-01": 15312,
+        "2025-02": 7188,
+        "2025-03": 68779,
+        "2025-04": 11265,
+        "2025-05": 10667,
+        "2025-06": 2118,
+        "2025-07": 10187,
+        "2025-08": 3143,
+        "2025-09": 13242,
+        "2025-10": 30520,
+        "2025-11": 5589,
+        "2025-12": 44317,
+        "2026-01": 32367,
+        "2026-02": 8088,
+        "2026-03": 36765,
+        "2026-04": 8022,
+        "2026-05": 15346,
+        "2026-06": 2878,
+        "2026-07": 784,
+        "2026-08": 3875,
+        "2026-09": 7208,
+        "2026-10": 8094
+      },
+      "dewpoint_p01_p99": [
+        0.09674032310693574,
+        22.414986747057206
+      ],
+      "metrics": {
+        "pooled": {
+          "estimate": 10.160351123286237,
+          "ci95": [
+            8.322016488147536,
+            11.985013300222192
+          ],
+          "finite_replicates": 200
+        },
+        "convective": {
+          "estimate": 3.1602938296406036,
+          "ci95": [
+            1.2502977221429017,
+            6.8815900502293
+          ],
+          "finite_replicates": 200
+        },
+        "stratiform": {
+          "estimate": 6.94874026518848,
+          "ci95": [
+            4.056449999065326,
+            9.658050065395003
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_convective": {
+          "estimate": 7.000057293645633,
+          "ci95": [
+            3.803597267100335,
+            9.25235089836997
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_stratiform": {
+          "estimate": 3.2116108580977567,
+          "ci95": [
+            1.2253221181724196,
+            5.4760561307007745
+          ],
+          "finite_replicates": 200
+        },
+        "q2_observed": {
+          "estimate": 11.001576790466672,
+          "ci95": [
+            9.368960868768067,
+            12.952156587057146
+          ],
+          "finite_replicates": 200
+        },
+        "q2_fixed": {
+          "estimate": 5.497497163182974,
+          "ci95": [
+            3.75061247743272,
+            7.787353865714338
+          ],
+          "finite_replicates": 200
+        },
+        "q2_difference": {
+          "estimate": 5.504079627283698,
+          "ci95": [
+            3.7147827103807365,
+            7.557511700915522
+          ],
+          "finite_replicates": 200
+        },
+        "q2_type_mean": {
+          "estimate": 5.1351765864764864,
+          "ci95": [
+            3.032361768507205,
+            7.216073173335581
+          ],
+          "finite_replicates": 200
+        },
+        "q2_denominator": {
+          "estimate": 5.866400203990185,
+          "ci95": [
+            4.3190224062857325,
+            7.667166408101599
+          ],
+          "finite_replicates": 200
+        },
+        "q2_share": {
+          "estimate": 0.9382380055728136,
+          "ci95": [
+            0.6961861812083577,
+            1.2048627714834768
+          ],
+          "finite_replicates": 200
+        },
+        "ratio_diagnostics": {
+          "denominator_ci_includes_zero": false,
+          "denominator_nonpositive_fraction": 0.0,
+          "note": "Percentile ratio interval is descriptive and unreliable if its denominator crosses zero; never clipped to [0,1]."
+        }
+      },
+      "elapsed_seconds": 76.7855344999989
+    },
+    "ES52|operational": {
+      "region": "ES52",
+      "scenario": "operational",
+      "seed": 2026102105,
+      "replicates": 200,
+      "signature": "6f6ba34decdfa0b3b77613458910deb972aab62ad074f470582e40a7082b8bf2",
+      "calibration_factor": 1.0,
+      "first_interval": "2025-04-01 19:00:00",
+      "last_interval": "2026-10-15 22:30:00",
+      "wet_intervals": 254475,
+      "wet_days": 506,
+      "stations": 415,
+      "classes": {
+        "stratiform": 194333,
+        "ambiguous": 31480,
+        "convective": 28662
+      },
+      "intervals_by_month": {
+        "2025-04": 11265,
+        "2025-05": 10667,
+        "2025-06": 2118,
+        "2025-07": 10187,
+        "2025-08": 3143,
+        "2025-09": 13242,
+        "2025-10": 30520,
+        "2025-11": 5589,
+        "2025-12": 44317,
+        "2026-01": 32367,
+        "2026-02": 8088,
+        "2026-03": 36765,
+        "2026-04": 8022,
+        "2026-05": 15346,
+        "2026-06": 2878,
+        "2026-07": 784,
+        "2026-08": 3875,
+        "2026-09": 7208,
+        "2026-10": 8094
+      },
+      "dewpoint_p01_p99": [
+        0.21095491373257708,
+        22.761801131964145
+      ],
+      "metrics": {
+        "pooled": {
+          "estimate": 10.345997279006403,
+          "ci95": [
+            8.048549113771635,
+            13.357486886247218
+          ],
+          "finite_replicates": 200
+        },
+        "convective": {
+          "estimate": 4.464440294512562,
+          "ci95": [
+            3.103106563122754,
+            7.755160610755752
+          ],
+          "finite_replicates": 200
+        },
+        "stratiform": {
+          "estimate": 6.756349010893081,
+          "ci95": [
+            3.4613341754426856,
+            9.84435905442808
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_convective": {
+          "estimate": 5.881556984493841,
+          "ci95": [
+            2.4692192132665123,
+            7.87169801793056
+          ],
+          "finite_replicates": 200
+        },
+        "pooled_minus_stratiform": {
+          "estimate": 3.5896482681133213,
+          "ci95": [
+            1.6697779054970736,
+            6.807621297266533
+          ],
+          "finite_replicates": 200
+        },
+        "q2_observed": {
+          "estimate": 11.086663596063229,
+          "ci95": [
+            8.724510077250015,
+            14.162949221417858
+          ],
+          "finite_replicates": 200
+        },
+        "q2_fixed": {
+          "estimate": 6.1076192285488995,
+          "ci95": [
+            4.031285013836575,
+            8.947553939181725
+          ],
+          "finite_replicates": 200
+        },
+        "q2_difference": {
+          "estimate": 4.979044367514329,
+          "ci95": [
+            2.8085981682252097,
+            7.329596590047016
+          ],
+          "finite_replicates": 200
+        },
+        "q2_type_mean": {
+          "estimate": 5.700983001904969,
+          "ci95": [
+            3.947702256109183,
+            8.30429468965437
+          ],
+          "finite_replicates": 200
+        },
+        "q2_denominator": {
+          "estimate": 5.385680594158259,
+          "ci95": [
+            3.7141997333970225,
+            7.3148588222247914
+          ],
+          "finite_replicates": 200
+        },
+        "q2_share": {
+          "estimate": 0.9244967800197805,
+          "ci95": [
+            0.6360174729808877,
+            1.2824856098073703
+          ],
+          "finite_replicates": 200
+        },
+        "ratio_diagnostics": {
+          "denominator_ci_includes_zero": false,
+          "denominator_nonpositive_fraction": 0.0,
+          "note": "Percentile ratio interval is descriptive and unreliable if its denominator crosses zero; never clipped to [0,1]."
+        }
+      },
+      "elapsed_seconds": 47.85627649999515
+    }
+  }
+}

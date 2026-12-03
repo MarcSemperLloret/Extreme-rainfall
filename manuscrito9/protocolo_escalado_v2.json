@@ -1,0 +1,76 @@
+{
+ "title": "Article 9 protocol v2: dewpoint scaling of sub-hourly rainfall extremes by rain type over the Spanish Mediterranean (Catalonia and Valencia region)",
+ "fixed": "2026-10-17, decisions delegated to Claude by the corresponding author ('haz lo que creas mas conveniente; el objetivo es publicar'). Fixed BEFORE reading any precipitation, dewpoint or classification value of XEMA or AVAMET for this purpose. Already seen in article 8: XEMA 2014-2022 and AVAMET 2019-2023 downpour half-hours (>=5 mm) only as radar construct checks (reflectivity near gauges), never paired with dewpoint or temperature.",
+ "supersedes": "protocolo_tendencias_v1.json (satellite trend branch, closed; its platform-step results are supplementary material: suplemento_saltos_satelite/)",
+ "literature_basis": ["REVISION_LITERATURA_ESCALADO.md", "REVISION_LITERATURA_LLUVIA.md"],
+
+ "questions": {
+  "Q1_primary": "At what rate (% per degC of dewpoint) do sub-hourly rainfall extremes scale with dewpoint temperature in the Spanish Mediterranean, separately for convective and stratiform rain and for all rain together?",
+  "Q2_primary": "Is the pooled (all-rain) scaling steeper than the within-type scaling because the convective fraction of wet intervals increases with dewpoint (Da Silva and Haerter 2025), in a Mediterranean climate?",
+  "Q3_secondary": "Do autumn extremes at coastal stations scale with the temperature of the adjacent sea surface?",
+  "Q4_descriptive": "Convective fraction of heavy sub-hourly rain by region, season and year 2013-2025; no trend claim (17 years at most)."
+ },
+ "hypotheses": {
+  "H1": "Pooled P99 scaling rate exceeds both within-type rates.",
+  "H2": "The convective fraction of wet intervals increases with dewpoint.",
+  "H3": "Within-type rates are close to Clausius-Clapeyron (|rate - CC| < 2 %/degC)."
+ },
+
+ "data": {
+  "XEMA": {"source": "Meteocat via Socrata nzvn-apee", "period": "2009-01-01 to 2025-12-31", "variables": {"35": "precipitation 30 min", "72": "max 1-min precipitation within the 30 min", "32": "temperature", "33": "relative humidity"}, "stations": "all automatic stations in Catalonia meeting the completeness rule"},
+  "AVAMET": {"source": "manuscrito8/conveccion/data/processed/avamet_2019_2025 (article 1 archive unified, 2024 included after article 1 was submitted)", "period": "2019-01-01 to 2025-12-09", "variables": ["precipitation_interval_mm", "temperature_c", "relative_humidity_pct"], "aggregation": "complete 30-min UTC bins as in article 8 (avamet_medias_horas_20261010.py logic); 10-min bins as secondary where the native interval is <= 10 min"},
+  "OPERA": {"period": "2013-01-01 to 2023-12-31 (composite changes grid and processing in 2024)", "field": "DBZH maximum reflectivity, 2 km, 15 min, QIND available"},
+  "LI": {"period": "2024-07-04 to 2025-12-09", "field": "MTG-LI flashes (EO:EUM:DAT:0691)"},
+  "ERA5": {"use": "2 m dewpoint, sensitivity only"},
+  "OISST": {"use": "daily SST, Q3 only"}
+ },
+
+ "quality_control": {
+  "gauge": "drop 30-min intervals > 120 mm; a 30-min interval >= 20 mm is kept only if a gauge within 25 km has >= 1 mm in the same interval (article 8 rule); AVAMET also drops intervals with negative or non-monotonic accumulation",
+  "humidity": "RH in (1, 100] %; temperature in (-30, 50) degC; dewpoint <= temperature + 0.5",
+  "completeness": "a station-year counts if >= 80% of its 30-min intervals have precipitation, temperature and humidity; a station enters if it has >= 3 such years (AVAMET) or >= 5 (XEMA)",
+  "duplicates": "co-located stations (< 1 km) keep the one with more valid years"
+ },
+
+ "definitions": {
+  "wet_interval": "30-min interval with >= 0.2 mm (10-min: >= 0.1 mm)",
+  "dewpoint": "Magnus formula (Alduchov and Eskridge 1996) from station temperature and RH; scaling variable = mean dewpoint of the 3 hours ending at the start of the wet interval (avoids rain-cooled air); requires >= 4 of 6 half-hours",
+  "durations": {"primary": "30 min", "secondary": ["10 min (AVAMET)", "1 min max (XEMA var 72)", "1 h", "3 h"]},
+  "rain_type_radar": "for each wet interval, max DBZH within 6 km of the gauge over the radar frames inside the interval: convective if >= 45 dBZ; stratiform if < 35 dBZ; 35-45 dBZ ambiguous (excluded from type-specific fits, included in pooled fits). Thresholds fixed from article 8 DPR checks (45 dBZ: precision 0.58 against the DPR convective class; 35 dBZ includes bright band). Intervals without core radar coverage (article 8 network rule) are unclassified.",
+  "rain_type_lightning": "convective if >= 1 LI flash within 10 km and within the interval +-10 min; stratiform if no flash within 30 km and +-30 min; otherwise ambiguous (Da Silva and Haerter 2025 used 5 km/10 min with ground networks; LI is coarser, hence 10 km)",
+  "regions": {"ES51": "XEMA", "ES52": "AVAMET"},
+  "seasons": ["all", "MAM", "JJA", "SON", "DJF"]
+ },
+
+ "estimation": {
+  "binning": "dewpoint bins of equal sample size, >= 300 wet intervals per bin (fewer bins if needed, minimum 5 bins), within region x rain type x season",
+  "percentiles": {"primary": "P99", "secondary": ["P90", "P99.9"]},
+  "rate": "slope of log(percentile) against bin-median dewpoint by least squares, expressed as 100*(exp(b)-1) %/degC, fitted over the bins below the breakpoint",
+  "breakpoint": "two-segment piecewise regression on the binned curve; breakpoint reported; if no significant break (BIC), a single segment",
+  "cc_reference": "Clausius-Clapeyron rate from the Magnus derivative at the median dewpoint of the fit range (about 6.5-7 %/degC)",
+  "uncertainty": "block bootstrap by days (1000 replicates), re-binning in each replicate",
+  "sensitivities": ["quantile regression of intensity on dewpoint (tau 0.99)", "ERA5 2 m dewpoint instead of station dewpoint", "dewpoint averaging 1 h and 6 h", "wet threshold 0.5 mm", "radar thresholds 40 and 50 dBZ", "excluding 2019-09 and 2024-10 DANA days"],
+  "H1_test": "difference pooled minus each within-type rate, paired bootstrap on the same days; supported if both 95% intervals exclude 0",
+  "H2_test": "logistic regression of convective (vs stratiform) on dewpoint; supported if slope > 0 with 95% interval excluding 0",
+  "H3_test": "within-type rate interval within CC +- 2 %/degC",
+  "Q2_decomposition": "pooled P99 by dewpoint reconstructed from within-type distributions with the convective fraction held at its overall mean versus observed; share of the pooled excess explained by the fraction shift",
+  "Q3": "SON wet intervals at stations < 20 km from the coast; OISST daily mean at the nearest sea pixel within 50 km on the previous day; same binning and rate method",
+  "multiplicity": "H1-H3 for P99, 30 min, all seasons, per region (6 tests): Holm 5%; all other results are descriptive",
+  "independent_replication": "the radar-classified analysis (2013-2023) is the primary result; the lightning-classified analysis (2024-07-04 to 2025-12-09) is a pre-declared independent replication of H1-H3 with a different classifier and different years"
+ },
+
+ "negative_controls": {
+  "permuted_dewpoint": "dewpoint shuffled among wet intervals within region x season x month: rates must collapse to 0 (95% interval includes 0) in >= 95% of 200 permutations",
+  "permuted_type": "rain-type labels shuffled within dewpoint bin: H1 difference must vanish",
+  "run_before": "the real H1-H3 results are printed only after both controls pass"
+ },
+
+ "reporting": {
+  "always": "rates with intervals for every region x type x season x percentile x duration, and sample sizes per bin",
+  "inconclusive": "a cell with < 5 bins of >= 300 wet intervals is reported as inconclusive",
+  "language": "scaling is a sensitivity, not an observed trend; no attribution to anthropogenic warming"
+ },
+
+ "out_of_scope": ["trend detection of extremes", "daily-only AEMET scaling (kept for comparison with Drobinski et al. 2018 only)", "open sea"],
+ "target_journals": "hybrid subscription journals without mandatory APC (rule: no APC unless UA/CRUE agreement): Geophysical Research Letters (Wiley hybrid, subscription route), Journal of Hydrometeorology (AMS), Atmospheric Research (Elsevier hybrid)"
+}

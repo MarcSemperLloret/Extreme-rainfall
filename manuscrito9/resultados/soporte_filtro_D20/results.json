@@ -1,0 +1,592 @@
+{
+ "plan": "PLAN_D20_SOPORTE_Y_FILTRO_20261025.md",
+ "code_sha256": "3c7d443ba8ec33cb2264147019355a5d20a1245836026496a04a653598413be7",
+ "support": {
+  "ES51|lightning|convective": {
+   "bins": 15,
+   "n_min": 391,
+   "n_median": 1187.0,
+   "exceed_min": 4,
+   "days_min": 4,
+   "days_median": 11.0
+  },
+  "ES51|lightning|stratiform": {
+   "bins": 20,
+   "n_min": 2950,
+   "n_median": 8587.5,
+   "exceed_min": 30,
+   "days_min": 16,
+   "days_median": 31.0
+  },
+  "ES51|lightning_px|convective": {
+   "bins": 15,
+   "n_min": 334,
+   "n_median": 1112.0,
+   "exceed_min": 4,
+   "days_min": 4,
+   "days_median": 11.0
+  },
+  "ES51|lightning_px|stratiform": {
+   "bins": 20,
+   "n_min": 3060,
+   "n_median": 8703.0,
+   "exceed_min": 32,
+   "days_min": 16,
+   "days_median": 31.0
+  },
+  "ES51|radar|convective": {
+   "bins": 18,
+   "n_min": 388,
+   "n_median": 1240.5,
+   "exceed_min": 4,
+   "days_min": 4,
+   "days_median": 11.0
+  },
+  "ES51|radar|stratiform": {
+   "bins": 20,
+   "n_min": 2039,
+   "n_median": 5971.5,
+   "exceed_min": 22,
+   "days_min": 12,
+   "days_median": 23.0
+  },
+  "ES51|combined|convective": {
+   "bins": 18,
+   "n_min": 553,
+   "n_median": 1569.5,
+   "exceed_min": 6,
+   "days_min": 4,
+   "days_median": 14.0
+  },
+  "ES51|combined|stratiform": {
+   "bins": 20,
+   "n_min": 1423,
+   "n_median": 5511.5,
+   "exceed_min": 15,
+   "days_min": 9,
+   "days_median": 24.0
+  },
+  "ES52|lightning|convective": {
+   "bins": 16,
+   "n_min": 347,
+   "n_median": 1335.5,
+   "exceed_min": 4,
+   "days_min": 1,
+   "days_median": 7.0
+  },
+  "ES52|lightning|stratiform": {
+   "bins": 20,
+   "n_min": 5760,
+   "n_median": 14955.5,
+   "exceed_min": 60,
+   "days_min": 15,
+   "days_median": 32.5
+  },
+  "ES52|lightning_px|convective": {
+   "bins": 16,
+   "n_min": 308,
+   "n_median": 1294.5,
+   "exceed_min": 4,
+   "days_min": 1,
+   "days_median": 6.5
+  },
+  "ES52|lightning_px|stratiform": {
+   "bins": 20,
+   "n_min": 5725,
+   "n_median": 15001.0,
+   "exceed_min": 62,
+   "days_min": 16,
+   "days_median": 31.5
+  },
+  "ES52|radar|convective": {
+   "bins": 18,
+   "n_min": 313,
+   "n_median": 1192.0,
+   "exceed_min": 4,
+   "days_min": 2,
+   "days_median": 7.0
+  },
+  "ES52|radar|stratiform": {
+   "bins": 20,
+   "n_min": 7276,
+   "n_median": 11178.0,
+   "exceed_min": 74,
+   "days_min": 22,
+   "days_median": 31.0
+  },
+  "ES52|combined|convective": {
+   "bins": 19,
+   "n_min": 347,
+   "n_median": 1748.0,
+   "exceed_min": 4,
+   "days_min": 2,
+   "days_median": 9.0
+  },
+  "ES52|combined|stratiform": {
+   "bins": 20,
+   "n_min": 4560,
+   "n_median": 10350.5,
+   "exceed_min": 46,
+   "days_min": 14,
+   "days_median": 27.0
+  }
+ },
+ "filter": {
+  "ES51": {
+   "n_full": {
+    "filtered": 1313519,
+    "unfiltered": 1313736
+   },
+   "n_common": {
+    "filtered": 211844,
+    "unfiltered": 211876
+   },
+   "summary": {
+    "full_pooled_filtered": {
+     "estimate": 8.562441619054017,
+     "ci95": [
+      8.214415629610965,
+      8.87758778166301
+     ]
+    },
+    "full_pooled_unfiltered": {
+     "estimate": 8.654392799416556,
+     "ci95": [
+      8.312175088077687,
+      8.973291761887062
+     ]
+    },
+    "pooled|filtered": {
+     "estimate": 9.630843553007807,
+     "ci95": [
+      8.831643465494329,
+      10.254864309427429
+     ]
+    },
+    "pooled|unfiltered": {
+     "estimate": 9.688665341065006,
+     "ci95": [
+      8.902455839322517,
+      10.347310645531238
+     ]
+    },
+    "pooled|change": {
+     "estimate": 0.05782178805719873,
+     "ci95": [
+      0.026060383078512793,
+      0.14944611626523802
+     ]
+    },
+    "lightning|convective|filtered": {
+     "estimate": 6.968683188238112,
+     "ci95": [
+      6.015682230657159,
+      8.874727978977802
+     ]
+    },
+    "lightning|convective|unfiltered": {
+     "estimate": 6.9705491133159825,
+     "ci95": [
+      6.004911241719903,
+      8.877225539103272
+     ]
+    },
+    "lightning|convective|change": {
+     "estimate": 0.001865925077870756,
+     "ci95": [
+      -0.03441937383944216,
+      0.03195395651877708
+     ]
+    },
+    "lightning|stratiform|filtered": {
+     "estimate": 5.6117898715077,
+     "ci95": [
+      4.859599551781223,
+      6.410544360503669
+     ]
+    },
+    "lightning|stratiform|unfiltered": {
+     "estimate": 5.869866293896497,
+     "ci95": [
+      5.054928534850449,
+      6.727885528063855
+     ]
+    },
+    "lightning|stratiform|change": {
+     "estimate": 0.2580764223887977,
+     "ci95": [
+      0.10007296693107903,
+      0.5356819884523506
+     ]
+    },
+    "radar|convective|filtered": {
+     "estimate": 8.709465187101895,
+     "ci95": [
+      7.783565916669758,
+      9.882472915631212
+     ]
+    },
+    "radar|convective|unfiltered": {
+     "estimate": 8.787701144267611,
+     "ci95": [
+      7.879912589619798,
+      10.046916116312774
+     ]
+    },
+    "radar|convective|change": {
+     "estimate": 0.07823595716571674,
+     "ci95": [
+      -0.011465180958343566,
+      0.29468377105932714
+     ]
+    },
+    "radar|stratiform|filtered": {
+     "estimate": 4.162159511347419,
+     "ci95": [
+      3.159598855453511,
+      5.234437854016822
+     ]
+    },
+    "radar|stratiform|unfiltered": {
+     "estimate": 4.189650992920213,
+     "ci95": [
+      3.1461355292231503,
+      5.259997022632974
+     ]
+    },
+    "radar|stratiform|change": {
+     "estimate": 0.027491481572794463,
+     "ci95": [
+      -0.009557362929586422,
+      0.10566966855253927
+     ]
+    },
+    "radar-lightning|stratiform|filtered": {
+     "estimate": -1.4496303601602811,
+     "ci95": [
+      -2.4483654461458135,
+      -0.44590969558829746
+     ]
+    },
+    "radar-lightning|stratiform|unfiltered": {
+     "estimate": -1.6802153009762844,
+     "ci95": [
+      -2.687552893623872,
+      -0.7006430173168093
+     ]
+    },
+    "radar-lightning|stratiform|change": {
+     "estimate": -0.23058494081600323,
+     "ci95": [
+      -0.5139406479547437,
+      -0.07880633796001235
+     ]
+    },
+    "radar-lightning|convective|filtered": {
+     "estimate": 1.740781998863783,
+     "ci95": [
+      0.13132762839722012,
+      2.8681960639409563
+     ]
+    },
+    "radar-lightning|convective|unfiltered": {
+     "estimate": 1.817152030951629,
+     "ci95": [
+      0.21374084118486295,
+      3.00422899380627
+     ]
+    },
+    "radar-lightning|convective|change": {
+     "estimate": 0.07637003208784598,
+     "ci95": [
+      -0.021112199333959684,
+      0.3056595941824419
+     ]
+    },
+    "lightning|reduction|filtered": {
+     "estimate": 3.0670158595598638,
+     "ci95": [
+      2.4914499210533445,
+      5.199494669397003
+     ]
+    },
+    "lightning|reduction|unfiltered": {
+     "estimate": 2.80839325637403,
+     "ci95": [
+      2.2948183552027723,
+      4.9455330258147265
+     ]
+    },
+    "lightning|reduction|change": {
+     "estimate": -0.25862260318583363,
+     "ci95": [
+      -0.4113389426970388,
+      -0.03255472505593442
+     ]
+    },
+    "radar|reduction|filtered": {
+     "estimate": 3.3523192387735943,
+     "ci95": [
+      1.9986216443755243,
+      3.7204465613334827
+     ]
+    },
+    "radar|reduction|unfiltered": {
+     "estimate": 3.3486959937099927,
+     "ci95": [
+      2.0005957602833755,
+      3.7215177816123064
+     ]
+    },
+    "radar|reduction|change": {
+     "estimate": -0.0036232450636015656,
+     "ci95": [
+      -0.08113098626379374,
+      0.06620923052902106
+     ]
+    },
+    "full_pooled|change": {
+     "estimate": 0.09195118036253902,
+     "ci95": [
+      0.07044067830142442,
+      0.130587163833881
+     ]
+    }
+   }
+  },
+  "ES52": {
+   "n_full": {
+    "filtered": 1083380,
+    "unfiltered": 1083845
+   },
+   "n_common": {
+    "filtered": 356682,
+    "unfiltered": 356764
+   },
+   "summary": {
+    "full_pooled_filtered": {
+     "estimate": 10.543041948026133,
+     "ci95": [
+      9.259523551296782,
+      11.903701854235688
+     ]
+    },
+    "full_pooled_unfiltered": {
+     "estimate": 10.637603942422968,
+     "ci95": [
+      9.382430093743517,
+      12.081969927720847
+     ]
+    },
+    "pooled|filtered": {
+     "estimate": 11.195406438758738,
+     "ci95": [
+      9.348082316655018,
+      13.259617656815015
+     ]
+    },
+    "pooled|unfiltered": {
+     "estimate": 11.28502247877683,
+     "ci95": [
+      9.337403742661937,
+      13.256924379891831
+     ]
+    },
+    "pooled|change": {
+     "estimate": 0.08961604001809143,
+     "ci95": [
+      -0.22614290278373694,
+      0.16224202399099275
+     ]
+    },
+    "lightning|convective|filtered": {
+     "estimate": 4.119392680820266,
+     "ci95": [
+      1.2644830512234073,
+      7.829183855130613
+     ]
+    },
+    "lightning|convective|unfiltered": {
+     "estimate": 4.120003061299027,
+     "ci95": [
+      1.2663142359305024,
+      7.830972321685703
+     ]
+    },
+    "lightning|convective|change": {
+     "estimate": 0.0006103804787604972,
+     "ci95": [
+      -0.028891841181288846,
+      0.012749310148429392
+     ]
+    },
+    "lightning|stratiform|filtered": {
+     "estimate": 7.8436685992954835,
+     "ci95": [
+      5.40218965889045,
+      9.963985933954328
+     ]
+    },
+    "lightning|stratiform|unfiltered": {
+     "estimate": 7.892748599816457,
+     "ci95": [
+      5.7547220947720605,
+      10.175857635052006
+     ]
+    },
+    "lightning|stratiform|change": {
+     "estimate": 0.0490800005209735,
+     "ci95": [
+      -0.06860387598521198,
+      0.6642057280094152
+     ]
+    },
+    "radar|convective|filtered": {
+     "estimate": 7.072991799512529,
+     "ci95": [
+      3.0263538236505667,
+      10.509936227838882
+     ]
+    },
+    "radar|convective|unfiltered": {
+     "estimate": 7.102101751815004,
+     "ci95": [
+      3.0772920704839404,
+      10.504506126957637
+     ]
+    },
+    "radar|convective|change": {
+     "estimate": 0.02910995230247515,
+     "ci95": [
+      -0.14087034279338995,
+      0.18830012451299036
+     ]
+    },
+    "radar|stratiform|filtered": {
+     "estimate": 3.1908664942453147,
+     "ci95": [
+      1.6045405117832956,
+      4.742419399231528
+     ]
+    },
+    "radar|stratiform|unfiltered": {
+     "estimate": 3.2133584791006253,
+     "ci95": [
+      1.7319635546276713,
+      4.930960028544042
+     ]
+    },
+    "radar|stratiform|change": {
+     "estimate": 0.022491984855310676,
+     "ci95": [
+      -0.18033741390320213,
+      0.4514037332551477
+     ]
+    },
+    "radar-lightning|stratiform|filtered": {
+     "estimate": -4.652802105050169,
+     "ci95": [
+      -6.746484855088813,
+      -2.507683305794513
+     ]
+    },
+    "radar-lightning|stratiform|unfiltered": {
+     "estimate": -4.679390120715832,
+     "ci95": [
+      -6.854890537772065,
+      -2.653547278562773
+     ]
+    },
+    "radar-lightning|stratiform|change": {
+     "estimate": -0.026588015665662823,
+     "ci95": [
+      -0.4837026960716237,
+      0.16122521270635123
+     ]
+    },
+    "radar-lightning|convective|filtered": {
+     "estimate": 2.9535991186922628,
+     "ci95": [
+      0.29284242662446447,
+      5.474936264015638
+     ]
+    },
+    "radar-lightning|convective|unfiltered": {
+     "estimate": 2.9820986905159774,
+     "ci95": [
+      0.336701674175654,
+      5.523503176299494
+     ]
+    },
+    "radar-lightning|convective|change": {
+     "estimate": 0.028499571823714653,
+     "ci95": [
+      -0.14076350366704596,
+      0.20240584984373028
+     ]
+    },
+    "lightning|reduction|filtered": {
+     "estimate": 6.023707510247411,
+     "ci95": [
+      3.9733159331556998,
+      7.97448112466178
+     ]
+    },
+    "lightning|reduction|unfiltered": {
+     "estimate": 5.816596772465621,
+     "ci95": [
+      3.8201748579397203,
+      7.880718240225362
+     ]
+    },
+    "lightning|reduction|change": {
+     "estimate": -0.20711073778179045,
+     "ci95": [
+      -0.4878664934492319,
+      0.13201940125117848
+     ]
+    },
+    "radar|reduction|filtered": {
+     "estimate": 5.709951602625174,
+     "ci95": [
+      4.659010358697585,
+      6.608117120269517
+     ]
+    },
+    "radar|reduction|unfiltered": {
+     "estimate": 5.531530673758556,
+     "ci95": [
+      4.516452255615848,
+      6.502548422322561
+     ]
+    },
+    "radar|reduction|change": {
+     "estimate": -0.1784209288666183,
+     "ci95": [
+      -0.38671106054221077,
+      0.14186109426178548
+     ]
+    },
+    "full_pooled|change": {
+     "estimate": 0.09456199439683566,
+     "ci95": [
+      -0.046607243283850235,
+      0.33902336670441
+     ]
+    }
+   }
+  }
+ },
+ "criterion": {
+  "ES51": {
+   "changes_over_1": [],
+   "stratiform_sign_or_ci_lost": false,
+   "robust": true
+  },
+  "ES52": {
+   "changes_over_1": [],
+   "stratiform_sign_or_ci_lost": false,
+   "robust": true
+  }
+ }
+}

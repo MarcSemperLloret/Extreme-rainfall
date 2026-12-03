@@ -1,0 +1,158 @@
+{
+ "version": "7f",
+ "created": "2026-10-11",
+ "previous_version_sha256": "3b786dc44ef2864caa92b625362a78d88229dec68af94cc7bddf50264edcc699",
+ "status": "v7f, 13 oct 2026, antes de entrenar. Solo cambia la definición de levante: con la de v7e (45-135 grados, >= 5 m/s) ERA5 2014 da 7 días al año, y ninguno en otoño, así que el estrato sería siempre INCONCLUSO. Se adopta el flujo mediterráneo habitual de NNE a SSE (22,5-157,5 grados, >= 3 m/s de media en la caja marina): 29 días en 2014, 5 de ellos en otoño. Decisión tomada solo con frecuencias de ERA5 2014 (año de entrenamiento), sin ningún dato de radar ni de habilidad satelital.",
+ "question": "Qué parte del eco radar intenso captan y cuál omiten los detectores satelitales de nube fría (CLAAS) y de convección profunda (BTD con GridSat), qué falsas detecciones producen y cómo varía su rendimiento entre regiones, estaciones y periodos instrumentales, en el Mediterráneo occidental español terrestre, 2014-2022.",
+ "scope": {
+  "claim": "Eco radar intenso: DBZH máxima >= 35 dBZ en objetos >= 16 km2. La conexión con lluvia intensa y convección se evalúa en subconjuntos (pluviómetros, DPR) y solo se afirma si esas comprobaciones la sostienen.",
+  "not_claimed": "Ni precipitación superficial, ni clase convectiva, ni tendencias, ni número de tormentas.",
+  "domain_label": "Mediterráneo occidental español terrestre: Cataluña, Comunitat Valenciana, Illes Balears y Región de Murcia; sin mar."
+ },
+ "domain": {
+  "regions": {
+   "ES51": "Catalunya",
+   "ES52": "Comunitat Valenciana",
+   "ES53": "Illes Balears",
+   "ES62": "Region de Murcia"
+  },
+  "masks": "results/auditoria_cobertura_radar_regiones_20261011_v1/mascara_comun_<region>_2014_2022.npy: celdas del polígono NUTS-2 01M con >= 95 % de imágenes en cada año 2014-2022",
+  "excluded_territory_report": "Informar la fracción de celdas de cada región fuera de la máscara (Baleares 18,1 %) y dónde están.",
+  "unit": "Caja de 20 km (EPSG:3035) x región x hora UTC. Las 24 horas: la cuarta imagen de las 23 UTC se toma del fichero del día siguiente.",
+  "core_network": {
+   "ES51": [
+    "esbar"
+   ],
+   "ES52": [
+    "esval",
+    "esmur",
+    "espma"
+   ],
+   "ES53": [
+    "espma"
+   ],
+   "ES62": [
+    "esmur"
+   ]
+  },
+  "core_sensitivity": {
+   "ES62": [
+    "esmur",
+    "esalm"
+   ]
+  },
+  "valid_frame": "Imagen válida para una región si contiene su red núcleo y >= 90 % de las celdas de la máscara regional observadas (eco o undetect, nunca nodata).",
+  "valid_hour": "Hora válida para una región si sus cuatro imágenes son válidas.",
+  "exposure": "Se registran horas válidas y área observada por región, año y estación; los totales son sobre soporte observado, no sobre el calendario completo."
+ },
+ "reference": {
+  "intense_echo": "Objeto 8-conexo de DBZH >= 35 dBZ con >= 16 km2 y QIND en [0,1], etiquetado en el recorte completo antes de enmascarar regiones.",
+  "radar_stability": "Pendiente de demostrar. G1c CV (AVAMET 2019-2023): INCONCLUSO. G1c Cataluña (XEMA 2014-2022): FALLA por 2022. Ninguna deriva satélite-radar se atribuye al satélite.",
+  "reference_sensitivity": "Todas las métricas principales se repiten excluyendo Cataluña 2022, el año señalado por G1c.",
+  "convective_cores": {
+   "definition": "Objeto 8-conexo de DBZH >= T con >= 16 km2 y QIND válido, en el recorte completo, igual que el eco intenso",
+   "candidates_dBZ": [
+    40,
+    45,
+    50
+   ],
+   "selection_data": "Píxeles DPR FS de 2014-2016 en la máscara regional, con calidad válida y emparejados con la imagen radar a <= 450 s (constructo_v7)",
+   "selection_rule": "Para cada T: 'núcleo' si hay una celda del objeto a <= 2,5 km del centro del píxel DPR. Se elige el T con mayor CSI entre núcleo y clase DPR convectiva (typePrecip // 10^7 == 2) en el dominio. Empate (diferencia < 0,01): el umbral más bajo. Se informan precisión (fracción convectiva de los píxeles con núcleo) y exhaustividad (fracción de píxeles convectivos con núcleo) por región y estación.",
+   "acceptance": "La referencia de núcleos solo se usa si la precisión del T elegido es >= 0,50 en el dominio. Si no, se declara que OPERA no permite aislar núcleos convectivos con este criterio y el artículo se queda solo con la referencia principal.",
+   "use": "Si se acepta: mismas métricas (omisión, comisión, detección de cajas, secundarias) sobre núcleos, como resultado secundario declarado. Comprobación XEMA y DPR repetida para núcleos. Sin otros umbrales ni áreas.",
+   "caveat": "La clasificación DPR también tiene errores y su muestra orbital es limitada; es la referencia independiente disponible, no una verdad.",
+   "selected_T_dBZ": null,
+   "outcome": "RECHAZADA: T = 40 dBZ elegido por la regla; precisión 0,44 < 0,50. No se usa."
+  }
+ },
+ "detectors": {
+  "R0": "CLAAS: píxel térmico válido con CTT < 225 K (detector original, sin calibrar).",
+  "R1": "CLAAS: CTT < 241 K.",
+  "R2": "CLAAS: HistGradientBoostingRegressor Poisson (max_iter 300, lr 0,05, max_leaf_nodes 31, min_samples_leaf 200, semilla 20261010) con los 14 predictores de caja-hora de v2-v6, sin año, mes ni plataforma. Se evalúa como estimador continuo y como clasificador de caja activa, con un umbral de área predicha fijado en entrenamiento (máximo CSI de caja en validación cruzada).",
+  "R3c": "GridSat-B1: BTD = Tb6.7 - Tb11 > -2,5 K. Es una ADAPTACIÓN del umbral europeo óptimo de Kotarba y Wojciechowska (2025, AMT), calibrado con MODIS frente a CloudSat-CALIPSO. Cambian sensor, resolución (0,07 grados, cada 3 h) y procesado, y no hay ajuste espectral ni paralaje propios. No reproduce la climatología de EGU26-4918.",
+  "R3a": "GridSat: BTD > +2,5 K, lectura literal de EGU26-4918; sensibilidad. Misma geometría que R3c.",
+  "R3b": "Omitida: ERA5 2014-2022 no estaba completo al congelar (declarado).",
+  "qc_gridsat": "Solo celdas cuyo satélite (satid_ir) sea el principal a 0 grados (Meteosat-10/11). Las imágenes con > 50 % de NaN se excluyen y se cuentan.",
+  "geometry_claas": "Corrección de paralaje con CTH; tiempo real del píxel dentro de la ventana radar y a <= 450 s del punto medio.",
+  "geometry_gridsat": "PRINCIPAL: centro de celda GridSat sin corrección de paralaje, tolerancia de 5 km (véase el estado v7c). Se compara con la imagen radar de la hora cuyo punto medio está más cerca de las HH:12 UTC.",
+  "R3_sensitivities": {
+   "R3c_par": "R3c con paralaje por altura estimada (Tb11 y perfil climatológico mensual de ERA5 2004-2013), tolerancia de 5 km",
+   "R3c_tol15": "R3c sin paralaje, tolerancia de 15 km",
+   "note": "La geometría pesa poco en la omisión de R3c (0,50-0,54 en ±20 km); se informan también las métricas por caja de 20 km."
+  }
+ },
+ "metrics": {
+  "primary": {
+   "omission": "Fracción del área-tiempo de eco intenso cuyas celdas radar no tienen ningún píxel detectado a <= d_tol (CLAAS 4 km; GridSat 5 km) en el instante emparejado. Detector original, sin calibrar.",
+   "commission": "Fracción del área-tiempo detectada dentro de la máscara, con red válida, que no tiene ninguna celda de eco intenso a <= d_tol.",
+   "box_detection": "Caja-hora activa si contiene eco intenso; detectada si el detector cubre área > 0 (R0, R1, R3) o si el área predicha supera el umbral fijado (R2). POD, FAR y CSI de cajas activas. Se llama detección de cajas activas, no de tormentas ni de núcleos."
+  },
+  "secondary": {
+   "daily_spearman": "Spearman diario entre el área-tiempo estimada (detector x factor calibrado en entrenamiento, o R2) y la observada. No resuelve los problemas de la referencia.",
+   "seasonal_bias": "log(suma estimada / suma observada) por estación, con el estimador calibrado.",
+   "extremes": "Omisión, comisión y POD restringidos a los días por encima del percentil 90 de área-tiempo radar de entrenamiento de cada región.",
+   "stability_M2": "Saltos entre periodos y pendiente anual: descriptivos, nunca decisorios."
+  },
+  "strata": "Región x periodo (entrenamiento, T1, T2, T3) x estación (DJF, MAM, JJA, SON), además del total. Periodos por metadatos: T1 = plataforma y versión del entrenamiento; T2 = Meteosat-11 con CDR; T3 = otra versión (ICDR). Satélites de reserva, aparte.",
+  "aggregation": "Cada región se informa siempre. Resumen del dominio: (a) agrupado por área-tiempo y (b) mediana de las cuatro regiones con el mismo peso. Un éxito agregado no se traslada a ninguna región.",
+  "uncertainty": "Bootstrap por bloques de días (1000 réplicas) dentro de cada estrato. Diferencias entre detectores emparejadas sobre las mismas cajas-hora. Las cajas no son observaciones independientes.",
+  "insufficient_support": "Un estrato es INCONCLUSO si tiene < 15 días con eco intenso o < 200 cajas-hora activas. Nunca se omite en silencio."
+ },
+ "criteria": {
+  "M1": "Por región y periodo: Spearman diario >= 0,80 y CSI de cajas >= 0,50 con el detector seleccionado. PASA, FALLA o INCONCLUSO por estrato.",
+  "M3": "Por región: |sesgo estacional - sesgo total| <= 0,20 en JJA y SON. Si falta una de las dos o tiene soporte insuficiente, INCONCLUSO.",
+  "primary_estimands_without_threshold": "Omisión y comisión son estimandos con intervalo, sin umbral de éxito: el resultado es cuánto y dónde.",
+  "selection_rule": "La regla CLAAS principal se elige en entrenamiento por el mayor CSI medio de cajas en validación cruzada mensual; R3c no compite. Se informan todas."
+ },
+ "training": {
+  "years": "2014-01-01 a 2016-12-31, solo la plataforma principal (Meteosat-10); los días con satélite de reserva se cuentan.",
+  "completeness_guard": "No se entrena ni se congela si: (1) falta algún bloque CLAAS CTX o CMA de 2014T1-2016T4 en estado recibido; (2) algún día del periodo no tiene registro de extracción o tiene error; (3) alguna región x estación tiene < 15 días con cajas válidas. Los días sin cajas válidas se registran, no se rellenan.",
+  "freeze": "Modelo, umbrales, factores, predictores y hashes de código y protocolo; una sola vez."
+ },
+ "construct_checks": {
+  "dpr": "GPM DPR 2A V07 (FS). Píxeles con calidad válida dentro de la máscara regional, colocalizados con la imagen radar cuyo punto medio dista <= 450 s del barrido. Clase principal = typePrecip // 10^7 (1 estratiforme, 2 convectiva, 3 otra); valores negativos = sin lluvia. Estimandos: (i) fracciones convectiva, estratiforme y sin lluvia de las celdas de eco intenso; (ii) esas fracciones en el eco intenso detectado frente al omitido por cada detector original (en los años de prueba, solo después de congelar). La muestra orbital no representa todas las tormentas; se informan pasadas y días.",
+  "gauges": "XEMA (ES51, 2014-2022) y AVAMET (ES52, 2019-2023; 2024 bloqueado): medias horas >= 5 mm con el control de calidad de v3b/v6. Estimandos por región y estación: fracción con eco intenso a <= 6 km (vínculo referencia-lluvia) y fracción bajo detección satelital a <= d_tol (vínculo detector-lluvia). En los años de prueba, solo después de congelar.",
+  "claim_rule": "Si DPR y pluviómetros no sostienen el vínculo, el título y las conclusiones hablan de eco radar intenso."
+ },
+ "blinding": "Antes de congelar no se lee CLAAS, GridSat, DPR ni pluviómetros emparejados con detección satelital de 2017-2022. Las auditorías radar-pluviómetro ya hechas en años de prueba (G1c) no usan satélite y están declaradas.",
+ "reserved": "2019-09-05 y del 2019-09-11 al 2019-09-14: fuera de todas las métricas; se evalúan al final como episodio aparte.",
+ "development_days_excluded": [
+  "2018-10-11",
+  "2018-10-18",
+  "2018-10-19",
+  "2018-10-20",
+  "2018-11-09",
+  "2018-11-16",
+  "2020-08-01"
+ ],
+ "data": {
+  "claas": "cola existente, caja 34-43N 5W-4E",
+  "gridsat": "data/raw/gridsat_b1_medoc",
+  "dpr": "data/raw/dpr_entrenamiento_medoc (2014-2016); años de prueba, después de congelar",
+  "radar": "data/processed/radar_opera_integral (grid_9834313a041d711e)",
+  "xema": "data/raw/xema_precipitacion",
+  "avamet": "downbursts-cv-pilot, partición de desarrollo 2019-2023"
+ },
+ "regimes": {
+  "unit": "Día UTC; la situación se asigna a todas las cajas-hora de ese día.",
+  "data": "ERA5 horario de la caja 34-43N, 5W-4E: viento a 850 hPa, geopotencial a 500 hPa y CAPE de superficie. Climatología de referencia: media mensual de 2004-2013, anterior al periodo de calibración.",
+  "definitions": {
+   "levante": "Viento medio diario a 850 hPa sobre el mar 37-41N, 1W-4E con dirección de procedencia entre 22,5 y 157,5 grados (de NNE a SSE) y velocidad >= 3 m/s.",
+   "baja_en_altura": "Anomalía del geopotencial medio diario a 500 hPa en la caja 37-42N, 2W-3E <= -60 m respecto a la media del mismo mes de 2004-2013.",
+   "termica": "Ni levante ni baja en altura, con el máximo diario de la CAPE media sobre tierra del dominio >= 300 J/kg.",
+   "classes": "LB = levante y baja; L = solo levante; B = solo baja; T = térmica; O = otras.",
+   "note": "Reglas fijas tomadas de la definición de episodios mediterráneos habituales; no se ajustan con radar ni satélite."
+  },
+  "metrics": "Omisión, comisión, POD, FAR y CSI de cajas por situación, en el dominio y por región, con las mismas reglas de soporte (INCONCLUSO si < 15 días con eco o < 200 cajas-hora activas) y el bootstrap por días. Descriptivo, sin umbral de éxito.",
+  "timing": "Se calcula en la evaluación, cuando ERA5 2014-2022 esté completo. Si no llega a completarse, se declara y no se sustituye por otra fuente."
+ },
+ "trend_implications": {
+  "purpose": "Traducir los resultados a lo que importa a quien construye climatologías: cuánto cambio aparente introduce el detector.",
+  "estimands": {
+   "platform_step": "Cambio aparente en porcentaje que introduciría en una serie de área detectada el paso de T1 a T2 y de T2 a T3: 100 x (exp(L_Tk - L_Tj) - 1), donde L es log(área-tiempo estimada calibrada / observada). Intervalo por bootstrap emparejado por días. Solo descriptivo, porque la estabilidad del radar no está demostrada.",
+   "regime_mix": "Cambio aparente, en porcentaje, de la fracción de eco intenso capturado si la proporción de días de cada situación cambia según escenarios fijos: +10 puntos de días L o LB a costa de O, y +10 puntos de días T a costa de O. Captura C_r = 1 - omisión_r por situación y detector (detectores originales); cambio aparente = 100 x (sum w'_r C_r / sum w_r C_r - 1), con w = proporción de días con eco intenso de cada situación en la prueba. Intervalo por bootstrap de días.",
+   "season_mix": "Igual que regime_mix con estaciones: +10 puntos de SON a costa de JJA, y viceversa."
+  },
+  "interpretation": "Un cambio aparente pequeño frente a las tendencias publicadas (p. ej. -0,004 por década en frecuencia de DCC sobre Iberia) significa que el detector no las explicaría por sí solo; uno grande, que podría hacerlo. No se calcula ninguna tendencia real."
+ }
+}

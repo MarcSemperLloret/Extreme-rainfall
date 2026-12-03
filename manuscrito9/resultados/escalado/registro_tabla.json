@@ -1,0 +1,25 @@
+{
+ "xema": {
+  "stations_with_years": 204,
+  "stations_kept": 184,
+  "colocated_dropped": 3,
+  "wet_intervals_raw": 1588369,
+  "after_station_year": 1327222,
+  "after_120mm": 1327222,
+  "heavy_uncorroborated_dropped": 217,
+  "after_dewpoint": 1313519
+ },
+ "avamet": {
+  "stations_with_years": 641,
+  "stations_kept": 439,
+  "colocated_dropped": 46,
+  "wet_intervals_raw": 1516290,
+  "after_station_year": 1114726,
+  "after_120mm": 1111097,
+  "heavy_uncorroborated_dropped": 488,
+  "after_dewpoint": 1083380
+ },
+ "rows": 2396899,
+ "by_type_radar": "{('avamet', 'ambiguous'): 102771, ('avamet', 'convective'): 68061, ('avamet', 'stratiform'): 229712, ('avamet', 'unclassified'): 193463, ('xema', 'ambiguous'): 261915, ('xema', 'convective'): 124022, ('xema', 'stratiform'): 478523, ('xema', 'unclassified'): 17406}",
+ "by_type_rayos": "{('avamet', 'ambiguous'): 55532, ('avamet', 'convective'): 44219, ('avamet', 'stratiform'): 335301, ('xema', 'ambiguous'): 28497, ('xema', 'convective'): 28013, ('xema', 'stratiform'): 161959}"
+}

@@ -1,0 +1,65 @@
+{
+ "ES51|dewpoint_permuted_full": {
+  "share_ci_includes_0": 0.95,
+  "n_permutations": 200,
+  "passed": true
+ },
+ "ES51|type_permuted_H1": {
+  "share_ci_includes_0": 0.975,
+  "n_permutations": 200,
+  "passed": true
+ },
+ "ES52|dewpoint_permuted_full": {
+  "share_ci_includes_0": 0.94,
+  "n_permutations": 200,
+  "passed": true
+ },
+ "ES52|type_permuted_H1": {
+  "share_ci_includes_0": 0.98,
+  "n_permutations": 200,
+  "passed": true
+ },
+ "all_passed": true,
+ "ES51|dewpoint_permuted_within_month_DIAGNOSTIC": {
+  "mean_rate": 4.073396963660578,
+  "p2_5": 3.9905516315909964,
+  "p97_5": 4.163408614636042,
+  "n": 200
+ },
+ "ES52|dewpoint_permuted_within_month_DIAGNOSTIC": {
+  "mean_rate": 6.9488564745028745,
+  "p2_5": 6.821109209670865,
+  "p97_5": 7.0770769979755555,
+  "n": 200
+ },
+ "D6_calibration": {
+  "ES51": {
+   "sd_null": 0.06658092405011362,
+   "mean_null": -0.003077046783896087,
+   "se_boot": 0.06548321973638385,
+   "k": 1.01676313898658
+  },
+  "ES52": {
+   "sd_null": 0.08759698877017226,
+   "mean_null": 0.004342185201999582,
+   "se_boot": 0.10651613658395417,
+   "k": 1.0
+  }
+ },
+ "ES51|dewpoint_permuted_full_calibrated_D6": {
+  "share_ci_includes_0": 0.925,
+  "n_permutations": 200,
+  "passed": true
+ },
+ "ES52|dewpoint_permuted_full_calibrated_D6": {
+  "share_ci_includes_0": 0.945,
+  "n_permutations": 200,
+  "passed": true
+ },
+ "gates_D6": [
+  "ES51|dewpoint_permuted_full_calibrated_D6",
+  "ES52|dewpoint_permuted_full_calibrated_D6",
+  "ES51|type_permuted_H1",
+  "ES52|type_permuted_H1"
+ ]
+}

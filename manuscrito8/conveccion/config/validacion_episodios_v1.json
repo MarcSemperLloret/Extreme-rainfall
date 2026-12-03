@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "created_on": "2026-10-06",
+  "status": "Selección por informes externos de AEMET y controles de calendario, fijada antes de leer observaciones satelitales de otoño; diagnóstico de desarrollo, no estudio representativo",
+  "box": {"south": 34, "north": 43, "west": -5, "east": 4},
+  "territory": "ES52 NUTS 2021 GISCO 01m; costa marina y caja ampliada se informan separadas del territorio",
+  "development": [
+    {"date": "2020-08-01", "episode": "tecnico_verano", "role": "día ya inspeccionado; nunca evaluación independiente"},
+    {"date": "2018-10-18", "episode": "temporal_oct2018", "role": "episodio documentado"},
+    {"date": "2018-10-19", "episode": "temporal_oct2018", "role": "episodio documentado"},
+    {"date": "2018-10-20", "episode": "temporal_oct2018", "role": "episodio documentado"},
+    {"date": "2018-11-16", "episode": "tormentas_nov2018", "role": "episodio documentado; bordes temporales truncados"},
+    {"date": "2018-10-11", "episode": "comparacion_oct2018", "role": "comparación de calendario siete días antes; no etiquetado como ausencia de convección"},
+    {"date": "2018-11-09", "episode": "comparacion_nov2018", "role": "comparación de calendario siete días antes; no etiquetado como ausencia de convección"}
+  ],
+  "held_out": [
+    {"date": "2019-09-11", "episode": "dana_sep2019", "role": "margen temporal; reservar sin inspección"},
+    {"date": "2019-09-12", "episode": "dana_sep2019", "role": "evaluación reservada sin inspección"},
+    {"date": "2019-09-13", "episode": "dana_sep2019", "role": "evaluación reservada sin inspección"},
+    {"date": "2019-09-14", "episode": "dana_sep2019", "role": "margen temporal; reservar sin inspección"},
+    {"date": "2019-09-05", "episode": "comparacion_sep2019", "role": "comparación de calendario; reservar sin inspección"}
+  ],
+  "collections": {"dpr": "C2179081499-GES_DISC", "mergir": "C1432254058-GES_DISC", "imerg": "C2723754847-GES_DISC"},
+  "new_transfer_cap_bytes": 45000000,
+  "individual_file_cap_bytes": 1000000,
+  "cold_thresholds_K": [225, 241],
+  "rain_thresholds_mm_h": [1, 10],
+  "radar_echo_height_diagnostic_m": 8000,
+  "limits": [
+    "No retocar umbrales buscando concordancia. Los umbrales térmicos son prototipos de nube fría, no etiquetas universales de toda convección.",
+    "MERGIR contiene Tb calibrada, corrección de ángulo y paralaje aproximado; no volver a corregirlo como CLAAS. No equivale a SEVIRI L1.5 original.",
+    "MERGIR y CLAAS comparten instrumento en Europa; MERGIR alimenta IMERG. Solo DPR es contraste de sensor independiente entre estas tres fuentes.",
+    "MERGIR agrupa comienzos de imagen ±15 min y no incluye hora exacta por línea. Informar el tiempo nominal y no fingir simultaneidad exacta.",
+    "Los puntos de radar son correlacionados; agrupar por paso y episodio antes de estimar incertidumbre de eventos.",
+    "Mantener reservado todo el episodio septiembre 2019; solo consultar cobertura, nunca campos ni resultados, antes de congelar clasificador.",
+    "Los controles de calendario no son controles negativos etiquetados. Ausencia de radar convectivo en un paso no descarta otras horas."
+  ],
+  "selection_sources": [
+    "https://www.aemet.es/documentos/es/serviciosclimaticos/vigilancia_clima/resumenes_climat/ccaa/comunitat-valenciana/avance_climat_val_oct_2018.pdf",
+    "https://www.aemet.es/documentos/es/serviciosclimaticos/vigilancia_clima/resumenes_climat/ccaa/comunitat-valenciana/avance_climat_val_nov_2018.pdf",
+    "https://www.aemet.es/documentos/es/serviciosclimaticos/vigilancia_clima/resumenes_climat/ccaa/comunitat-valenciana/avance_climat_val_sep_2019.pdf"
+  ],
+  "mergir_documentation": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/GPM/CPC-4kmIR-Sats.pdf"
+}
