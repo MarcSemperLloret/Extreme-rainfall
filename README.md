@@ -2,20 +2,20 @@
 
 Analysis code and audit materials for manuscript **ERC-106518.R1** by Marc Semper, Manuel Curado and Jose F. Vicent. This snapshot covers the historical radar analysis, its lightning replication and the exploratory comparisons of rain-type rules on common observations.
 
-## Find the evidence
+## Repository contents
 
-| What to inspect | File or directory |
+| Directory | Contents |
 |---|---|
-| Original protocol and its SHA-256 | [Protocol](manuscrito9/protocolo_escalado_v2.json) · [Recorded checksum](manuscrito9/protocolo_escalado_v2_huella.json) |
-| Analysis changes and chronology | [Deviation log](manuscrito9/DESVIACIONES_v2.md) |
-| Historical tests, controls and coastal SST results | [Primary and secondary outputs](manuscrito9/resultados/escalado) |
-| Comparisons between classification rules | [Matched contrasts](manuscrito9/resultados/contraste_clasificadores_D15) · [Seasonal standardisation](manuscrito9/resultados/control_estacional_D16) · [Rules inspired by prior studies](manuscrito9/resultados/clasificadores_publicados_D17) |
-| Support for class percentiles, time of day, year and season | [Revision diagnostics](manuscrito9/resultados/revision_ERC-106518/diagnostics.json) |
-| Sensitivity to radar distance and individual rain episodes | [Radar distance](manuscrito9/resultados/revision_ERC-106518/radar_distance.json) · [Episode omission](manuscrito9/resultados/revision_ERC-106518/mixture_episodes.json) |
+| [analysis/](analysis) | Historical tests, lightning replication, rain-type rule comparisons, and figure and table scripts |
+| [preprocessing/](preprocessing) | [Observation readers and configurations](preprocessing/observations) and [radar and lightning matching](preprocessing/radar_lightning) |
+| [protocol/](protocol) | [Original protocol](protocol/protocolo_escalado_v2.json), [recorded checksum](protocol/protocolo_escalado_v2_huella.json), [deviation log](protocol/DESVIACIONES_v2.md) and analysis plans |
+| [outputs/](outputs) | Aggregate estimates and bootstrap outputs from the revision |
 
-The protocol retains its original bytes. Its checksum identifies that file. The analysis chronology refers to the authors’ local Git record. The release date records when this snapshot was made public.
+For the main results, start with the [historical tests and replication](outputs/primary-analysis), the [matched classifier comparison](outputs/classifier-comparison) and the [seasonal standardisation](outputs/seasonal-standardisation). The [revision diagnostics](outputs/revision-diagnostics) cover support for class percentiles, time of day, year, season, distance to radar and sensitivity to individual rain episodes.
 
-## Rerun the analyses
+The original protocol retains its recorded SHA-256. The deviation log gives the chronology from the authors’ local Git record. The [path guide](DATA_ACCESS.md#historical-paths) maps the historical names to the current layout.
+
+## Using the package
 
 The JSON outputs can be inspected directly. A full rerun requires the provider data and intermediate tables listed in the [data access and layout guide](DATA_ACCESS.md). The authors lack permission to redistribute the AVAMET station observations. Request access directly from AVAMET at info@avamet.org, subject to its terms.
 
@@ -27,12 +27,19 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Once the inputs are in place, run the revision analyses from `manuscrito9/`. Use the default 1,000 replicates for the diagnostics reported in the revision.
+The supplementary tables, summary figure and classifier comparison figure can be regenerated directly from the published outputs.
 
 ```sh
-python codigo/erc_diagnosticos.py --availability resultados/disponibilidad_LI_D14_20261024/tabla_LI_con_disponibilidad.parquet
-python codigo/erc_distancia_radar.py
-python codigo/erc_mezcla_episodios.py
+python analysis/erc_tablas.py
+python analysis/d_figuras.py resumen clasificadores
 ```
 
-The scripts write into `manuscrito9/resultados/revision_ERC-106518/`. Use a separate working copy if you want to preserve the published outputs. [SHA256SUMS](SHA256SUMS) records the exact files in this snapshot. On systems with GNU Coreutils, run `sha256sum -c SHA256SUMS` from the repository root to verify them.
+Once the inputs and intermediate tables are in place, run the revision diagnostics from the repository root. The default 1,000 bootstrap replicates reproduce the settings reported in the revision.
+
+```sh
+python analysis/erc_diagnosticos.py
+python analysis/erc_distancia_radar.py
+python analysis/erc_mezcla_episodios.py
+```
+
+Figures and tables are written under `generated/`. A full rerun also writes results to `outputs/`, so use a separate working copy to preserve the supplied snapshot. On systems with GNU Coreutils, run `sha256sum -c SHA256SUMS` from the repository root to verify the [file manifest](SHA256SUMS).

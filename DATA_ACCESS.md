@@ -1,31 +1,40 @@
-# Analysis files for peer review
+# Data access and input layout
 
-This archive contains analysis source, the original protocol, the deviation
-log and aggregate outputs. A full rerun requires the provider archives and
-intermediate data identified below.
+## Data providers
 
-## Protocol and chronology
+| Source | Access |
+|---|---|
+| XEMA station observations | Generalitat de Catalunya open-data portal, dataset `nzvn-apee` |
+| AVAMET station observations | Request precipitation, air temperature, relative humidity and station metadata directly from AVAMET at <info@avamet.org>. The study used native reporting resolution from January 2019 to 16 October 2026. Access is subject to AVAMET’s terms. The authors lack permission to redistribute the observations. |
+| OPERA ODYSSEY and CIRRUS maximum-reflectivity composites | EUMETNET |
+| MTG Lightning Imager Level-2 total flashes | EUMETSAT Data Store, collection `EO:EUM:DAT:0691` |
+| ERA5 | Copernicus Climate Data Store |
+| OISST v2.1 and GridSat-B1 | NOAA National Centers for Environmental Information |
 
-- manuscrito9/protocolo_escalado_v2.json preserves the original LF bytes.
-- SHA-256: 5090675fb89201235c7ddf6a10c919aa86754e55d1ccd6d60754e539c604c4db
-- Local record: 17 October 2026 at 19:11:51 +02:00, commit 235b1c3bd23138f0aef523b56ce9a540634a0c45.
-- manuscrito9/DESVIACIONES_v2.md records changes and whether they preceded the real slope estimates.
+## Input layout
 
-## Inputs and layout
+The scripts expect provider files under `preprocessing/observations/data/` and processed inputs under `preprocessing/observations/results/`. The Git ignore rules cover both directories. See [the gauge interval reader](analysis/a_intervalos.py), [the ODYSSEY reader](analysis/b_radar.py), [the CIRRUS reader](preprocessing/radar_lightning/opera_cirrus.py) and [the flash reader](analysis/b_rayos.py) for network-specific input paths.
 
-- XEMA 30-minute station measurements come from Generalitat de Catalunya open data, dataset nzvn-apee.
-- The AVAMET observations are third-party data that the authors cannot redistribute. Direct requests to the Associacio Valenciana de Meteorologia at info@avamet.org. Access is subject to AVAMET's terms. For this study, request the historical precipitation, air temperature and relative humidity observations at native reporting resolution from January 2019 to 16 October 2026, along with station metadata. Mention ERC-106518 and the intended use to help AVAMET identify the request.
-- OPERA ODYSSEY and CIRRUS maximum-reflectivity data are supplied by EUMETNET. The historical and recent radar readers are in manuscrito9/codigo/b_radar.py and manuscrito11/codigo, respectively.
-- MTG-LI L2 total flashes come from EUMETSAT Data Store collection EO:EUM:DAT:0691.
-- ERA5 is supplied through the Copernicus Climate Data Store. OISST v2.1 and GridSat-B1 are supplied by NOAA NCEI.
-- The scripts resolve input paths relative to the sibling manuscrito8/conveccion tree. See the constants in a_intervalos.py, b_radar.py, b_rayos.py and c_tabla.py.
-- The matched-cohort scripts read results/art9_escalado/c_tabla/tabla.parquet, the b_rayos flash-count tables and the a_intervalos station tables under that tree. They also read results/art11_rayos/b_radar/radar.parquet, a_bins/bins.parquet and b_rayos/conteos_H8.parquet under art11_rayos.
-- The complete-LI-coverage sensitivity uses resultados/disponibilidad_LI_D14_20261024/tabla_LI_con_disponibilidad.parquet under manuscrito9. The j_auditoria_li.py and k_robustez_disponibilidad_li.py scripts build it from the local LI acquisition files and manifests.
+| Path relative to `preprocessing/observations/results/` | Contents |
+|---|---|
+| `art9_escalado/a_intervalos/` | Gauge interval and station tables |
+| `art9_escalado/b_rayos/` | Flash files and counts for the scaling analysis |
+| `art9_escalado/c_tabla/tabla.parquet` | Matched interval analysis table |
+| `art11_rayos/a_bins/bins.parquet` | Complete gauge bins for extended radar and lightning matching |
+| `art11_rayos/b_radar/radar.parquet` | CIRRUS reflectivity by interval |
+| `art11_rayos/b_rayos/conteos_H8.parquet` | Flash counts with the 8-km emitter-height correction |
 
-## Trace the reported numbers
+For the complete-coverage sensitivity, [j_auditoria_li.py](analysis/j_auditoria_li.py) audits the local LI acquisition files. [k_robustez_disponibilidad_li.py](analysis/k_robustez_disponibilidad_li.py) produces `outputs/lightning-availability/tabla_LI_con_disponibilidad.parquet`. [erc_diagnosticos.py](analysis/erc_diagnosticos.py) accepts `--availability PATH` if that table is stored elsewhere.
 
-- resultados/escalado has the historical and LI tests, control runs and Q3.
-- contraste_clasificadores_D15, control_estacional_D16 and clasificadores_publicados_D17 have the day and block contrasts and seasonal standardisation.
-- mezcla_comun_D19 and revision_ERC-106518/mixture_episodes.json contain the common-sample mixture estimates and the dependence sensitivities.
-- revision_ERC-106518/diagnostics.json and radar_distance.json record support, diurnal and temporal checks and the distance analysis. The OPERA catalogue fields used for geometry are in opera_catalogue_snapshot.json.
-- Run the revision scripts from the manuscrito9 directory with the inputs in place. erc_diagnosticos.py takes --availability to locate the D14 table. The other entry points are erc_distancia_radar.py and erc_mezcla_episodios.py.
+The [historical workflow](analysis/run_primary.sh) runs the primary analysis once its preprocessed files are available. It accepts a `PYTHON` environment variable to select an interpreter.
+
+## Historical paths
+
+The [protocol](protocol/protocolo_escalado_v2.json), [deviation log](protocol/DESVIACIONES_v2.md) and aggregate outputs retain their recorded content. Historical paths and hashes in those files refer to the layout and scripts used when the analyses were recorded.
+
+| Historical path | Current directory |
+|---|---|
+| `manuscrito9/codigo/` | [analysis/](analysis) |
+| `manuscrito11/codigo/` | [preprocessing/radar_lightning/](preprocessing/radar_lightning) |
+| `manuscrito8/conveccion/` | [preprocessing/observations/](preprocessing/observations) |
+| `manuscrito9/resultados/` | [outputs/](outputs) |

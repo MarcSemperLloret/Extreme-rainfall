@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these analysis materials, cite this software snapshot."
 title: "Extreme rainfall scaling under reflectivity-threshold and lightning-based rain-type rules"
 type: software
-version: "erc-106518-r1"
+version: "erc-106518-r1.1"
 authors:
   - family-names: "Semper"
     given-names: "Marc"
